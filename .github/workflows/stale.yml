@@ -38,7 +38,7 @@ jobs:
             Feel free to reopen if you still want it to be reviewed.
           
           # Exemptions
-          exempt-issue-labels: 'pinned,help-wanted,good-first-issue,security'
+          exempt-issue-labels: 'pinned,help wanted,good first issue,security'
           exempt-pr-labels: 'pinned,work-in-progress,do-not-merge'
           
           # Only for issues/PRs in the main repo (not forks)
