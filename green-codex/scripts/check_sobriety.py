@@ -18,6 +18,9 @@ TEXT_SUFFIXES = {
     ".jl", ".json", ".kt", ".php", ".plsql", ".py", ".rb", ".rs", ".scala", ".scss",
     ".sh", ".sql", ".ts", ".tsx", ".vue", ".xml", ".yaml", ".yml", ".zsh",
 }
+EMBEDDED_SQL_SUFFIXES = {
+    ".go", ".java", ".js", ".jsx", ".kt", ".php", ".py", ".rb", ".rs", ".scala", ".ts", ".tsx",
+}
 
 
 def finding(rule, path, line, message, severity="important", status="FAIL"):
@@ -56,11 +59,26 @@ def scan_file(path):
     suffix = path.suffix.lower()
     if suffix in {".sql", ".plsql"}:
         sql = mask_tokens(text, r"'(?:(?:'')|[^'])*'|\"(?:(?:\"\")|[^\"])*\"|--[^\n]*|/\*.*?\*/")
-        for match in re.finditer(r"\bselect\s+\*", sql, re.I):
+        for match in re.finditer(r"\bselect\s+(\w+\s*\.\s*)?\*", sql, re.I):
             number = sql.count("\n", 0, match.start()) + 1
             existence_test = re.search(r"\bexists\s*\(\s*(?:\(\s*)*$", sql[:match.start()], re.I)
-            if not existence_test:
+            if existence_test:
+                continue
+            if match.group(1):
+                # One table's columns can be the intended projection in a join, so a person decides.
+                findings.append(finding("DB-EFF-001", path, number, "Check that every column of this table is needed.",
+                                        severity="review", status="REVIEW_REQUIRED"))
+            else:
                 findings.append(finding("DB-EFF-001", path, number, "Use an explicit column projection instead of SELECT *."))
+    if suffix in EMBEDDED_SQL_SUFFIXES:
+        # SQL often lives in a string of another language. Without a parser, the text may be a
+        # query, a comment or an example, so the scanner asks for a review and never fails.
+        for match in re.finditer(r"\bselect\s+(?:\w+\s*\.\s*)?\*\s+from\b", text, re.I):
+            if re.search(r"\bexists\s*\(\s*(?:\(\s*)*$", text[:match.start()], re.I):
+                continue
+            number = text.count("\n", 0, match.start()) + 1
+            findings.append(finding("DB-EFF-001", path, number, "Check the projection of this embedded SQL query.",
+                                    severity="review", status="REVIEW_REQUIRED"))
     if suffix in {".html", ".htm", ".vue", ".jsx", ".tsx"}:
         media_text = text
         if suffix in {".jsx", ".tsx"}:
@@ -128,7 +146,8 @@ def main():
         for item in findings:
             print(f"{item['status']} {item['rule']} {item['path']}:{item['line']} - {item['message']}")
         if not findings:
-            print(f"No static findings in {scanned} supported files; this is not a compliance assessment.")
+            print(f"No finding for the three checked patterns (SQL projection, autoplay, polling) in "
+                  f"{scanned} scanned files; this is not a compliance assessment.")
     return 1 if any(item["status"] == "FAIL" for item in findings) else 0
 
 

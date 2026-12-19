@@ -16,7 +16,7 @@ This project enables developers, architects, and auditors to:
 - **Architects** designing sustainable digital services
 - **Code reviewers** assessing environmental and accessibility impact
 - **Auditors** conducting compliance checks (RGESN, GR491, Opquast, RGAA)
-- **AI assistants** (like Codex, Claude, GitHub Copilot) needing structured guidance
+- **Codex users** who want structured guidance applied during their tasks
 - **Educators** teaching sustainable software development
 
 ## Core Frameworks Integrated
@@ -208,7 +208,7 @@ frontend, backend, full-stack, cloud, infrastructure, data engineering, UX/UI, r
 - **Website**: Continuous
 
 ## Version Information
-- **Current Version**: 1.0.0 (see [VERSION](https://github.com/Institut-du-Numerique-Responsable/green-codex/blob/main/VERSION))
+- **Current Version**: 1.1.0 (see [VERSION](https://github.com/Institut-du-Numerique-Responsable/green-codex/blob/main/VERSION))
 - **Release Date**: 2026-09-01
 - **Changelog**: See [CHANGELOG.md](https://github.com/Institut-du-Numerique-Responsable/green-codex/blob/main/CHANGELOG.md)
 

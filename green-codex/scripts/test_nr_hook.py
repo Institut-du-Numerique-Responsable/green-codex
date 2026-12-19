@@ -58,8 +58,12 @@ class HookTests(unittest.TestCase):
             event[key] = "other"
             self.assertEqual(handle(event, self.state), {})
 
-    def test_existing_id_catches_implicit_use(self):
-        out = handle(self.event(last_assistant_message="Applied CODE-EFF-007."), self.state)
+    def test_rule_id_alone_does_not_request_a_summary(self):
+        message = "CODE-EFF-007 asks for imports limited to what is used."
+        self.assertEqual(handle(self.event(last_assistant_message=message), self.state), {})
+
+    def test_summary_heading_catches_implicit_use(self):
+        out = handle(self.event(last_assistant_message="## Bilan NR\nApplied CODE-EFF-007."), self.state)
         self.assertEqual(out["decision"], "block")
 
     def test_complete_summary_passes(self):

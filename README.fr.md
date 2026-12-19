@@ -20,7 +20,7 @@ précise leur provenance et les limites de leur couverture.
 La démarche est présentée sur le site de l'INR :
 [Écoconcevoir avec un assistant de code](https://institutnr.org/ecoconcevoir-avec-un-assistant-de-code).
 
-La version actuelle du paquet est `1.0.0` (voir [`VERSION`](VERSION)). Les identifiants de
+La version actuelle du paquet est `1.1.0` (voir [`VERSION`](VERSION)). Les identifiants de
 règles comme `CODE-EFF-*` et `LANG-*` appartiennent à ce projet. Ils servent à orienter
 l'analyse et le travail technique ; ce ne sont ni des numéros de critères officiels ni un
 score de conformité.
@@ -28,20 +28,18 @@ score de conformité.
 La documentation technique du dossier `green-codex/references/` est rédigée en anglais ou en
 français selon le fichier. Ce README en français en présente le contenu.
 
-## Expression dans Codex et ChatGPT
+## Expression dans Codex
 
 Green Codex applique des [règles d'expression et de rédaction des messages de commit](green-codex/references/expression.md)
-dans toutes les langues. Le skill charge cette référence pour chaque tâche. Pour ChatGPT,
-fournissez les consignes autonomes de ce fichier comme contexte de conversation. Une
-modification du dépôt ne met pas à jour automatiquement les instructions d'un compte. Ces
+dans toutes les langues. Le skill en porte une forme courte pour les réponses et charge
+cette référence avant d'écrire un texte durable. Ces
 règles sont des conventions éditoriales du projet ; les réponses réelles doivent être
 relues.
 
 ## Ce que couvre le skill
 
 Les [règles de sobriété des tokens](green-codex/references/token-sobriety.md) couvrent
-NR-TOK-001 à NR-TOK-030 pour les agents de développement, dont Codex, Claude Code et
-Mistral Vibe. Elles définissent des garde-fous obligatoires, des recommandations par
+NR-TOK-001 à NR-TOK-030 pour Codex. Elles définissent des garde-fous obligatoires, des recommandations par
 défaut, des actions qui dépendent des capacités de l'outil et un compte rendu de session
 concis. Une économie de tokens ou de coût exige des mesures comparables ; elle ne prouve
 pas une économie environnementale.
@@ -235,6 +233,21 @@ l'extension IDE, appelez `$green-codex` dans votre demande. Si le skill n'appara
 redémarrez Codex. Selon la [documentation officielle](https://learn.chatgpt.com/docs/build-skills),
 Codex cherche les skills personnels dans `~/.agents/skills`.
 
+### Mettre à jour une installation existante
+
+Depuis le dossier du dépôt cloné, déplacez l'ancienne version hors du dossier des skills
+avant la copie. Choisissez un nom de sauvegarde libre.
+
+```bash
+git pull
+mv ~/.agents/skills/green-codex ~/green-codex-backup
+cp -R green-codex ~/.agents/skills/green-codex
+```
+
+Reportez vos modifications locales depuis la sauvegarde, puis redémarrez Codex. Le chemin du
+hook optionnel reste le même. Le [site web](https://institut-du-numerique-responsable.github.io/green-codex/#maintain)
+décrit aussi le hook, le contrôle statique et le retrait.
+
 Regardez la [démonstration d'installation de 50 secondes](https://institut-du-numerique-responsable.github.io/green-codex/#installation-video)
 ou lisez sa transcription sur la même page.
 
@@ -251,7 +264,7 @@ ou lisez sa transcription sur la même page.
 - `green-codex/references/rules.md` : règles complètes pour le frontend, le backend, les
   données, l'accessibilité, la qualité web, l'IA responsable, les architectures modernes,
   l'exploitation et les recommandations propres à chaque langage ou framework ;
-- `green-codex/references/green-claude-mapping.md` : correspondance entre les 277 règles de
+- `docs/green-claude-mapping.md` (hors du paquet installé) : correspondance entre les 277 règles de
   Green Claude 1.5.0 et les identifiants Green Codex, avec le statut de chaque règle ;
 - `green-codex/references/usage-practices.md` : 15 pratiques rédigées par le projet et
   adaptées à Codex, avec des sources officielles pour les mécanismes propres à Codex ;
@@ -284,7 +297,9 @@ python3 ~/.codex/skills/.system/skill-creator/scripts/quick_validate.py green-co
 
 Le dépôt contient un vérificateur statique, sans dépendance, pour les anti-patterns détectés
 avec une forte confiance. Il signale les `SELECT *` en SQL, la lecture automatique des
-médias et l'interrogation périodique non bornée en JavaScript, avec fichier et ligne. Il
+médias et l'interrogation périodique non bornée en JavaScript, avec fichier et ligne.
+Il demande une revue, sans échec, pour `SELECT table.*` et pour un `SELECT * FROM` écrit
+dans une chaîne Go, Java, JavaScript, Kotlin, PHP, Python, Ruby, Rust, Scala ou TypeScript. Il
 reste volontairement prudent : un scan sans constat n'est pas une déclaration de
 conformité, et la performance, l'énergie, l'accessibilité et l'architecture demandent
 toujours des tests ou des mesures ciblés.
@@ -301,8 +316,8 @@ documentée.
 
 ### Bilan NR de fin de tâche
 
-Chaque tâche qui utilise le skill demande désormais une explication concise des actions NR
-réalisées, avec les identifiants de règles, les bénéfices pour les utilisateurs, les
+Une tâche qui applique ou évalue au moins une règle s'achève par une explication concise
+des actions NR réalisées, avec les identifiants de règles, les bénéfices pour les utilisateurs, les
 preuves et les vérifications restantes. Pour l'automatisation, utilisez
 `green-codex/scripts/nr_summary.py` avec un enregistrement de tâche à jour et un périmètre
 de scan explicite. Le script valide l'enregistrement et relance les trois contrôles

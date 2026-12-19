@@ -57,6 +57,11 @@ section, h2, h3, main { scroll-margin-top: 1rem; }
 .example-result { background: #f3f8f8; margin: 0 1.5rem; padding: 1.2rem; border-left: 3px solid var(--teal); }
 .example-result h2 { font-size: 1.05rem; margin: 0 0 .8rem; }
 .example-result ul { margin: 0; padding-left: 1.2rem; font-size: .95rem; }
+.summary-sample { margin: 0; font-size: .95rem; }
+.summary-sample div { display: grid; grid-template-columns: 5.5rem 1fr; gap: .75rem; padding: .35rem 0; }
+.summary-sample div + div { border-top: 1px solid #d5e6e8; }
+.summary-sample dt { font-weight: 700; color: var(--teal); }
+.summary-sample dd { margin: 0; }
 .example-caption { padding: 1rem 1.5rem; margin: 0; color: var(--muted); font-size: .8rem; }
 .journeys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; position: relative; margin-top: -1.7rem; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
 .journeys a { padding: 1.4rem 1.5rem; text-decoration: none; }
@@ -131,3 +136,23 @@ code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
 .install-video video:focus-visible { outline: 3px solid #a83b00; outline-offset: 5px; }
 .install-video figcaption { margin-top: .8rem; color: var(--muted); font-size: .9rem; }
 .install-video details h3 { margin-top: 1.5rem; }
+
+.catalogue-title { margin-top: 3rem; }
+.table-scroll { overflow-x: auto; }
+.table-scroll:focus-visible { outline: 3px solid #a83b00; outline-offset: 5px; }
+.catalogue { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.catalogue th, .catalogue td { text-align: left; vertical-align: top; padding: .8rem 1rem .8rem 0; border-bottom: 1px solid var(--line); }
+.catalogue thead th { color: var(--muted); font-size: .85rem; font-weight: 650; border-bottom: 2px solid var(--teal); }
+.catalogue tbody th { font-weight: 650; width: 42%; }
+.catalogue td { color: var(--muted); }
+.catalogue .count { text-align: right; padding-right: 0; font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 650; white-space: nowrap; }
+.catalogue tfoot th, .catalogue tfoot td { border-bottom: 0; color: var(--blue); font-size: 1.1rem; }
+.catalogue code { font-size: .85rem; }
+.details-group .stack { margin-top: 0; }
+.details-group .stack + .stack { border-top: 0; }
+.news { margin: 0; padding-left: 1.2rem; }
+.news li { margin-bottom: .7rem; max-width: 60ch; }
+@media (max-width: 680px) {
+  .catalogue tbody th { width: auto; min-width: 12rem; }
+  .catalogue td:nth-child(2) { min-width: 14rem; }
+}

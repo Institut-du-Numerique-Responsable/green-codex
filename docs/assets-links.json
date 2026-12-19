@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/assets-links.json",
   "name": "Green Codex",
   "description": "A Codex skill for applying Green IT and responsible digital practices in software development and auditing.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "homepage": "https://institut-du-numerique-responsable.github.io/green-codex/",
   "repository": "https://github.com/Institut-du-Numerique-Responsable/green-codex",
   "license": "Apache-2.0 AND CC-BY-4.0",

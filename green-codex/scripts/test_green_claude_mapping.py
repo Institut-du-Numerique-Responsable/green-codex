@@ -7,7 +7,8 @@ from pathlib import Path
 from nr_summary import RULE_FILES, known_rules
 
 REFS = Path(__file__).resolve().parents[1] / "references"
-MAPPING = REFS / "green-claude-mapping.md"
+# The mapping documents provenance; it stays out of the installed skill package.
+MAPPING = REFS.parents[1] / "docs" / "green-claude-mapping.md"
 STATUSES = {"couverte", "nouvelle", "adaptée", "exclue"}
 
 

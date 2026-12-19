@@ -13,20 +13,23 @@ privacy, security and correctness. Do not infer environmental savings from a too
 
 ## Expression
 
-Read and apply `references/expression.md` for every task, including natural-language
-answers, authored documentation, code comments, commit messages and pull requests.
-These editorial rules apply in every language. Before creating or proposing a commit,
-check its message against the actual diff and report only verification performed.
+In every language, state the idea directly: no em dash (U+2014), no sentence that announces
+an idea, a list or a count before giving it, no rhetorical contrast or repetition for emphasis.
+These lines are enough for a chat answer. Read `references/expression.md` before writing
+text that persists: documentation, code comments, commit messages and pull requests.
+Before creating or proposing a commit, check its message against the actual diff and
+report only verification performed.
 
 ## Working method
 
-Apply the cross-agent baseline in `references/token-sobriety.md`: load only needed
-context (NR-TOK-007), preserve critical data when compressing (011), investigate before
-patching a problem (015), make targeted edits (016), stop at acceptance (022), preserve
-quality (027), and report actual actions and available measurements (030). These are
-mandatory when triggered. Other rules are recommended; 023 to 026 and 028 depend on
-host capabilities. Read the relevant sections for context, operations or model choices.
-Follow higher-priority host instructions, including required progress communication.
+Apply the token sobriety baseline: load only needed context (NR-TOK-007), preserve
+critical data when compressing (011), investigate before patching a problem (015), make
+targeted edits (016), stop at acceptance (022), preserve quality (027), and report actual
+actions and available measurements (030). These are mandatory when triggered, and this
+paragraph is enough to apply them. Open `references/token-sobriety.md` only when the task
+concerns context, operations, model choice or a session report; its other rules are
+recommended, and 023 to 026 and 028 depend on what the Codex surface in use offers.
+Follow higher-priority Codex instructions, including required progress communication.
 For Codex configuration, token measurement or workflow audits, read the relevant
 sections of `references/codex-token-sobriety.md`; ordinary tasks need no full guide load.
 
@@ -90,7 +93,7 @@ Before applying a rule, identify its trigger in the current task and the evidenc
 
 For charter application and natural-language tasks, select the matching rows in
 `references/nr-charter.md`. For Codex prompts, context, models, agents or automation, use
-`references/usage-practices.md` only for capabilities available in the actual host.
+`references/usage-practices.md` only for capabilities available in the Codex surface in use.
 A simple answer needs no static scan, JSON record or organisational audit. Required research
 and accuracy checks still apply. A rule's missing proof is not evidence of a violation.
 
@@ -116,15 +119,18 @@ service evidence, observation, impact, confidence, action, and verification. Clo
 measurement gaps and next actions. Distinguish technical efficiency from environmental impact;
 never convert an EcoIndex, Lighthouse score or a clean scan into RGESN/RGAA compliance.
 
-## Closing summary for every task
+## Closing summary
 
-Before the final response, summarise all NR actions actually performed during this task:
-rule IDs, concrete action, user benefit, and verification evidence. Distinguish applied actions,
-remaining FAIL/REVIEW_REQUIRED items and unmeasured gains. If no NR action was applicable,
-say so briefly. Use the user's language and keep the detail proportional to the task.
-Integrate the `Sobriété des tokens` session summary from `references/token-sobriety.md`
-without repeating actions. Include applied NR-TOK IDs, optimisations, available input,
-output and cache tokens, model calls, cost, measured savings, quality checks and limits.
+Close with an NR summary when the task applied or assessed at least one rule: rule IDs,
+concrete action, user benefit, and verification evidence. Distinguish applied actions,
+remaining FAIL/REVIEW_REQUIRED items and unmeasured gains. Use the user's language and keep
+the detail proportional to the task. A simple answer or an edit with no applicable rule
+needs no summary, unless the user invoked `$green-codex`: then state in one line that no NR
+action applied, with the reason.
+Add the `Sobriété des tokens` session summary from `references/token-sobriety.md` when
+the user asks for it or the task was a token, cost or workflow audit. Include applied
+NR-TOK IDs, optimisations, available input, output and cache tokens, model calls, cost,
+measured savings, quality checks and limits, without repeating actions.
 Group unavailable metrics concisely. Never invent metrics or savings percentages without
 a comparable baseline; token, monetary and environmental savings are distinct.
 For a repeatable end-of-run check or audit record, follow `references/closing-summary.md`
@@ -145,7 +151,8 @@ behavior in current official documentation.
 
 ## Sources and reuse
 
-Use `references/sources.md` for provenance and its documented gaps, and
-`references/reuse-rights.md` before adapting external material. Paraphrasing does not remove
+Use `references/sources.md` for provenance and its documented gaps,
+`references/reuse-rights.md` before adapting external material, and
+`references/third-party-attributions.md` for third-party credits. Paraphrasing does not remove
 licence duties. BP-AIR, stakeholder and RIA31 adaptations are CC BY-SA 4.0.
 `RIA31` is distinct from the EU AI regulation. Project IDs are not legal obligations.
