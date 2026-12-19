@@ -82,18 +82,21 @@ also covers the hook, the static check and removal.
 | --- | --- |
 | `$green-codex` Review this change. | Selects the rules that match the changed files and reports findings with file, line and evidence. |
 | `$green-codex` Audit this service for eco-design. | Starts with the need and actual use (3U), lists the families assessed, the exclusions and the evidence gaps. |
-| `$green-codex` Is this query too heavy? | Checks projection, bounds and N+1 patterns, then names the test or query plan that would confirm it. |
+| `$green-codex` Add a dashboard that refreshes every 5 seconds. | Asks what shows the need first, then proposes an update on a server event instead of polling, and names what to measure. |
 | `$green-codex` Review this AI support agent against the responsible AI charter. | Identifies the commitments affected, the missing evidence and the tests, without changing anything. |
 | `$green-codex` Compare these two image formats for our pages. | Sets a baseline and a functional unit before any claim, and reports an unmeasured gain as unknown. |
 
 A finding keeps this format:
 
 ```text
-FAIL DB-EFF-001 at src/repository/users.sql:14
-SELECT * transfers unused columns for every request.
-Action: select the named fields required by the endpoint.
-Verification: query test plus an EXPLAIN plan and response-size comparison.
+REVIEW_REQUIRED SERVICE-EFF-001 at docs/specs/dashboard.md:12
+No evidence that users need figures refreshed every 5 seconds.
+Action: confirm the need, then update on a server event instead of polling (CODE-EFF-017).
+Verification: usage tally on the current page, then request count before and after.
 ```
+
+This judgement comes before the code. A static checker reads patterns in files; the skill weighs
+the need, the trade-offs and the evidence still missing, then leaves the decision to you.
 
 ## What it covers
 

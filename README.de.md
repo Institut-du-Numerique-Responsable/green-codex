@@ -85,18 +85,22 @@ neu. Der Pfad des optionalen Hooks bleibt gleich. Die
 | --- | --- |
 | `$green-codex` Prüfen Sie diese Änderung. | Wählt die Regeln aus, die zu den geänderten Dateien passen, und meldet Befunde mit Datei, Zeile und Nachweis. |
 | `$green-codex` Auditieren Sie diesen Dienst auf Ökodesign. | Beginnt mit dem Bedarf und der tatsächlichen Nutzung (3U), nennt die bewerteten Familien, die Ausschlüsse und die Nachweislücken. |
-| `$green-codex` Ist diese Abfrage zu schwer? | Prüft Projektion, Begrenzungen und N+1-Muster und nennt dann den Test oder den Abfrageplan, der dies bestätigen würde. |
+| `$green-codex` Füge ein Dashboard hinzu, das sich alle 5 Sekunden aktualisiert. | Fragt zuerst, was den Bedarf belegt, schlägt dann eine Aktualisierung per Server-Ereignis anstelle von Polling vor und benennt, was zu messen ist. |
 | `$green-codex` Prüfen Sie diesen KI-Support-Agenten anhand der Charta für verantwortungsvolle KI. | Ermittelt die betroffenen Verpflichtungen, die fehlenden Nachweise und die Tests, ohne etwas zu ändern. |
 | `$green-codex` Vergleichen Sie diese beiden Bildformate für unsere Seiten. | Legt vor jeder Aussage einen Referenzwert und eine funktionelle Einheit fest und meldet einen nicht gemessenen Gewinn als unbekannt. |
 
 Ein Befund behält dieses Format, das auf Englisch bleibt:
 
 ```text
-FAIL DB-EFF-001 at src/repository/users.sql:14
-SELECT * transfers unused columns for every request.
-Action: select the named fields required by the endpoint.
-Verification: query test plus an EXPLAIN plan and response-size comparison.
+REVIEW_REQUIRED SERVICE-EFF-001 at docs/specs/dashboard.md:12
+No evidence that users need figures refreshed every 5 seconds.
+Action: confirm the need, then update on a server event instead of polling (CODE-EFF-017).
+Verification: usage tally on the current page, then request count before and after.
 ```
+
+Diese Abwägung steht vor dem Code. Eine statische Prüfung liest Muster in Dateien; der Skill
+wägt den Bedarf, die Zielkonflikte und die fehlenden Nachweise ab und überlässt Ihnen die
+Entscheidung.
 
 ## Was der Skill abdeckt
 

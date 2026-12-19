@@ -83,18 +83,21 @@ del hook opcional no cambia. El [sitio web](https://institut-du-numerique-respon
 | --- | --- |
 | `$green-codex` Revisa este cambio. | Selecciona las reglas que corresponden a los archivos modificados y comunica los hallazgos con archivo, línea y prueba. |
 | `$green-codex` Audita el ecodiseño de este servicio. | Empieza por la necesidad y el uso real (3U), enumera las familias evaluadas, las exclusiones y las pruebas que faltan. |
-| `$green-codex` ¿Es demasiado pesada esta consulta? | Comprueba la proyección, los límites y los patrones N+1, y después indica la prueba o el plan de consulta que lo confirmaría. |
+| `$green-codex` Añade un panel que se actualice cada 5 segundos. | Pregunta primero qué demuestra la necesidad, propone después una actualización por evento del servidor en lugar de polling e indica qué medir. |
 | `$green-codex` Revisa este agente de soporte con IA según la carta de IA responsable. | Identifica los compromisos afectados, las pruebas que faltan y los tests, sin modificar nada. |
 | `$green-codex` Compara estos dos formatos de imagen para nuestras páginas. | Fija una referencia y una unidad funcional antes de cualquier afirmación, y comunica como desconocida una ganancia no medida. |
 
 Un hallazgo conserva este formato, que permanece en inglés:
 
 ```text
-FAIL DB-EFF-001 at src/repository/users.sql:14
-SELECT * transfers unused columns for every request.
-Action: select the named fields required by the endpoint.
-Verification: query test plus an EXPLAIN plan and response-size comparison.
+REVIEW_REQUIRED SERVICE-EFF-001 at docs/specs/dashboard.md:12
+No evidence that users need figures refreshed every 5 seconds.
+Action: confirm the need, then update on a server event instead of polling (CODE-EFF-017).
+Verification: usage tally on the current page, then request count before and after.
 ```
+
+Este juicio precede al código. Una comprobación estática lee patrones en archivos; el skill
+sopesa la necesidad, los compromisos y las pruebas que faltan, y le deja la decisión a usted.
 
 ## Qué cubre
 
