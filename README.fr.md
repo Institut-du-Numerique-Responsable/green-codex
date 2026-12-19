@@ -83,18 +83,21 @@ décrit aussi le hook, le contrôle statique et le retrait.
 | --- | --- |
 | `$green-codex` Examine ce changement. | Sélectionne les règles qui correspondent aux fichiers modifiés et rapporte les constats avec fichier, ligne et preuve. |
 | `$green-codex` Audite l'écoconception de ce service. | Part du besoin et de l'usage réel (3U), puis liste les familles évaluées, les exclusions et les preuves manquantes. |
-| `$green-codex` Cette requête est-elle trop lourde ? | Vérifie la projection, les bornes et les requêtes N+1, puis nomme le test ou le plan de requête qui le confirmerait. |
+| `$green-codex` Ajoute un tableau de bord qui se rafraîchit toutes les 5 secondes. | Demande d'abord ce qui montre le besoin, puis propose une mise à jour sur événement serveur à la place d'une interrogation périodique, et nomme ce qu'il faut mesurer. |
 | `$green-codex` Examine cet agent de support IA au regard de la charte IA responsable. | Identifie les engagements concernés, les preuves manquantes et les tests, sans rien modifier. |
 | `$green-codex` Compare ces deux formats d'image pour nos pages. | Pose une référence et une unité fonctionnelle avant toute affirmation, et rapporte un gain non mesuré comme inconnu. |
 
 Un constat garde ce format, qui reste en anglais :
 
 ```text
-FAIL DB-EFF-001 at src/repository/users.sql:14
-SELECT * transfers unused columns for every request.
-Action: select the named fields required by the endpoint.
-Verification: query test plus an EXPLAIN plan and response-size comparison.
+REVIEW_REQUIRED SERVICE-EFF-001 at docs/specs/dashboard.md:12
+No evidence that users need figures refreshed every 5 seconds.
+Action: confirm the need, then update on a server event instead of polling (CODE-EFF-017).
+Verification: usage tally on the current page, then request count before and after.
 ```
+
+Ce jugement précède le code. Un contrôle statique lit des motifs dans des fichiers ; le skill
+pèse le besoin, les compromis et les preuves manquantes, puis vous laisse la décision.
 
 ## Ce que couvre le skill
 

@@ -8,6 +8,9 @@
   then guides, checks, limits and sources. Add German and Spanish translations.
 - Add an example image (request, finding, closing summary) in each README language,
   written by `scripts/render-readme-examples.py`.
+- The example in the README, its image and the website shows a judgement about the need
+  (a dashboard refreshed every 5 seconds) instead of a `SELECT *` finding, which a static
+  checker already reports.
 - Update the badges: release, validation, rule count, Codex, languages, licence, website.
 - `scripts/check-metadata.py` compares the three translations with the English README.
 - The stale workflow now exempts the labels that exist (`help wanted`, `good first issue`).
