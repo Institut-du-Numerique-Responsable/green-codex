@@ -24,28 +24,44 @@ class Page(HTMLParser):
             self.ids.add(attributes["id"])
 
 
+TRANSLATIONS = {"fr": "Français", "de": "Deutsch", "es": "Español"}
+
+
 def check_readme_translation():
-    # The French README is a translation; these checks catch a section, link or command
-    # added to one README and forgotten in the other. They do not check the wording.
+    # Each translated README must keep the sections, local links and commands of the English
+    # one. These checks catch an addition forgotten in one language. They do not check wording.
     english = (ROOT / "README.md").read_text(encoding="utf-8")
-    french = (ROOT / "README.fr.md").read_text(encoding="utf-8")
-    assert "[Français](README.fr.md)" in english, "README.md lacks the French link"
-    assert "[English](README.md)" in french, "README.fr.md lacks the English link"
 
     def outline(text):
         headings = re.findall(r"^#{1,3} ", text, re.M)
         local = {
-            target for target in re.findall(r"\]\(([^)#]+)[^)]*\)", text)
+            # The example image is localised, so its file name differs by design.
+            re.sub(r"readme-examples\.[a-z]+\.svg", "readme-examples.svg", target)
+            for target in re.findall(r"\]\(([^)#]+)[^)]*\)", text)
             if not target.startswith("http") and not target.startswith("README")
         }
         code = re.findall(r"```[a-z]*\n(.*?)```", text, re.S)
         return headings, local, code
 
     en_headings, en_links, en_code = outline(english)
-    fr_headings, fr_links, fr_code = outline(french)
-    assert en_headings == fr_headings, "README.md and README.fr.md have different sections"
-    assert en_links == fr_links, f"Local links differ: {sorted(en_links ^ fr_links)}"
-    assert en_code == fr_code, "README.md and README.fr.md have different code blocks"
+    for code, name in TRANSLATIONS.items():
+        file = f"README.{code}.md"
+        translated = (ROOT / file).read_text(encoding="utf-8")
+        assert f"[{name}]({file})" in english, f"README.md lacks the link to {file}"
+        assert "[English](README.md)" in translated, f"{file} lacks the English link"
+        for other_code, other_name in TRANSLATIONS.items():
+            if other_code != code:
+                link = f"[{other_name}](README.{other_code}.md)"
+                assert link in translated, f"{file} lacks the link to README.{other_code}.md"
+        assert (ROOT / f"docs/images/readme-examples.{code}.svg").is_file(), f"Missing image: {code}"
+        assert f"docs/images/readme-examples.{code}.svg" in translated, f"{file} lacks its image"
+        headings, links, blocks = outline(translated)
+        assert en_headings == headings, f"README.md and {file} have different sections"
+        assert en_links == links, f"Local links differ in {file}: {sorted(en_links ^ links)}"
+        # The first request is written in the reader's language; every command stays identical.
+        commands = lambda items: [item for item in items if not item.startswith("$green-codex")]
+        assert commands(en_code) == commands(blocks), f"README.md and {file} have different commands"
+        assert len(en_code) == len(blocks), f"README.md and {file} have different code blocks"
 
 
 def main():

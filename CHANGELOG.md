@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### README in four languages
+
+- Restructure the README: quick start first, example requests, the catalogue by family,
+  then guides, checks, limits and sources. Add German and Spanish translations.
+- Add an example image (request, finding, closing summary) in each README language,
+  written by `scripts/render-readme-examples.py`.
+- Update the badges: release, validation, rule count, Codex, languages, licence, website.
+- `scripts/check-metadata.py` compares the three translations with the English README.
+- The stale workflow now exempts the labels that exist (`help wanted`, `good first issue`).
+  Labels used by Dependabot and the stale workflow are created in the repository, with
+  `rules`, `skill`, `website` and `translation` for triage.
+
 ## 1.1.0 - 2026-12-19
 
 ### Skill audit fixes

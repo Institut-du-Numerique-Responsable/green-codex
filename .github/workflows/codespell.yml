@@ -22,7 +22,7 @@ jobs:
       - name: Run codespell
         run: |
           git ls-files -z | xargs -0 codespell \
-            --skip '*.min.*' \
+            --skip '*.min.*,*.de.md,*.es.md,*.de.svg,*.es.svg,*/render-readme-examples.py' \
             --check-filenames \
             --check-hidden \
             --ignore-words .codespell-ignore

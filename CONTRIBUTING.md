@@ -104,9 +104,16 @@ Review the final merge or squash message with the same requirements.
 One coherent change per PR is preferred. CI must pass and at least one CODEOWNER review is required
 before merging. Do not include secrets, generated caches, personal data, or unrelated formatting.
 
-`README.md` and `README.fr.md` are translations of each other, as are the French and English
-website pages (`docs/index.html`, `docs/en/index.html`). Carry every change over to both.
-`scripts/check-metadata.py` fails if the READMEs differ in sections, local links or code blocks.
+`README.md` is the source of `README.fr.md`, `README.de.md` and `README.es.md`. The French and
+English website pages (`docs/index.html`, `docs/en/index.html`) are translations of each other.
+Carry every change over to each language. `scripts/check-metadata.py` fails if a translated
+README differs from the English one in sections, local links or commands. The example image is
+written in the four languages by `scripts/render-readme-examples.py`; edit that script, then
+run it, instead of editing an SVG file.
+
+Labels in use: `bug`, `enhancement`, `question`, `documentation`, `rules`, `skill`, `website`,
+`translation`, `security`, `dependencies` and `github-actions`. An issue or pull request with
+`pinned` is never marked stale, nor is a pull request with `work-in-progress` or `do-not-merge`.
 
 ## Licensing
 

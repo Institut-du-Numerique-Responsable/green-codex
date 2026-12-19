@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-labelledby="title" lang="en">
+<title id="title">Green Codex: example request, finding and closing summary</title>
+<rect width="960" height="560" rx="10" fill="#f0f5f9"/>
+<rect x="0" y="0" width="960" height="56" rx="10" fill="#0d3280"/>
+<rect x="0" y="28" width="960" height="28" fill="#0d3280"/>
+<text x="32" y="36" font-family="'Segoe UI', Arial, sans-serif" font-size="18" font-weight="700" fill="#ffffff">Green Codex</text>
+<text x="32" y="96" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#006b80">1. You ask</text>
+<rect x="32" y="110" width="430" height="116" rx="6" fill="#ffffff" stroke="#d6e0e9"/>
+<text x="48" y="142" font-family="ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace" font-size="15" font-weight="400" fill="#006b80">$green-codex</text>
+<text x="48" y="174" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="400" fill="#172b46">Review this change and suggest verifiable</text>
+<text x="48" y="198" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="400" fill="#172b46">eco-design improvements.</text>
+<text x="32" y="270" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#006b80">2. Codex reports a finding</text>
+<rect x="32" y="284" width="430" height="206" rx="6" fill="#ffffff" stroke="#d6e0e9"/>
+<rect x="32" y="284" width="4" height="206" fill="#a83b00"/>
+<text x="52" y="318" font-family="ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace" font-size="13.5" font-weight="700" fill="#172b46">FAIL DB-EFF-001 at src/repository/users.sql:14</text>
+<text x="52" y="348" font-family="ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace" font-size="13.5" font-weight="400" fill="#172b46">SELECT * transfers unused columns for every</text>
+<text x="52" y="370" font-family="ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace" font-size="13.5" font-weight="400" fill="#172b46">request.</text>
+<text x="52" y="400" font-family="ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace" font-size="13.5" font-weight="400" fill="#172b46">Action: select the named fields required by</text>
+<text x="52" y="422" font-family="ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace" font-size="13.5" font-weight="400" fill="#172b46">the endpoint.</text>
+<text x="52" y="452" font-family="ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace" font-size="13.5" font-weight="400" fill="#172b46">Verification: query test plus an EXPLAIN plan.</text>
+<text x="498" y="96" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#006b80">3. Codex closes with an NR summary</text>
+<rect x="498" y="110" width="430" height="380" rx="6" fill="#ffffff" stroke="#d6e0e9"/>
+<rect x="498" y="110" width="4" height="380" fill="#006b80"/>
+<text x="522" y="150" font-family="'Segoe UI', Arial, sans-serif" font-size="18" font-weight="700" fill="#0d3280">NR summary</text>
+<text x="522" y="196" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" fill="#006b80">Action</text>
+<text x="522" y="220" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#172b46">DB-EFF-001: named columns in the list query.</text>
+<line x1="522" y1="254" x2="904" y2="254" stroke="#d6e0e9"/>
+<text x="522" y="272" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" fill="#006b80">Benefit</text>
+<text x="522" y="296" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#172b46">Less data transferred on every call.</text>
+<line x1="522" y1="330" x2="904" y2="330" stroke="#d6e0e9"/>
+<text x="522" y="348" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" fill="#006b80">Evidence</text>
+<text x="522" y="372" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#172b46">Query tests passed, execution plan reviewed.</text>
+<line x1="522" y1="406" x2="904" y2="406" stroke="#d6e0e9"/>
+<text x="522" y="424" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" fill="#006b80">Limits</text>
+<text x="522" y="448" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#172b46">Energy gain not measured.</text>
+<line x1="522" y1="482" x2="904" y2="482" stroke="#d6e0e9"/>
+<text x="32" y="530" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="400" fill="#506176">Illustration of the format. Results depend on the project and the available evidence.</text>
+</svg>
