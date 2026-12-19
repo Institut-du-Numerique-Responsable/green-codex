@@ -13,10 +13,9 @@ Réduire les tokens et les appels inutiles contribue au Numérique Responsable e
 limitant les traitements mobilisés pour un même résultat, tout en préservant la qualité ;
 le gain environnemental réel dépend du modèle, de l'infrastructure et de l'usage.
 
-Ces règles s'appliquent aux agents IA de développement, notamment Claude Code,
-OpenAI Codex et Mistral Vibe. Ce sont des conventions du projet. Les mécanismes
-disponibles doivent être vérifiés dans l'environnement utilisé ; aucune commande
-propre à un produit ne doit être transposée automatiquement à un autre.
+Ces règles s'appliquent à Codex. Ce sont des conventions du projet. Les mécanismes
+disponibles doivent être vérifiés dans la surface Codex utilisée (CLI, extension IDE,
+application) ; une commande documentée pour un autre agent ne se transpose pas à Codex.
 
 ## A. Sobriété des réponses
 

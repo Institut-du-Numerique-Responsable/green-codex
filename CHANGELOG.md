@@ -2,6 +2,33 @@
 
 ## Unreleased
 
+## 1.1.0 - 2026-12-19
+
+### Skill audit fixes
+
+- Lower the fixed context cost: `SKILL.md` now carries the short form of the expression
+  rules and of the seven mandatory token rules. `expression.md` loads before persistent
+  text, `token-sobriety.md` when the task concerns context, operations or model choice.
+- Request the closing NR summary when a rule was applied or assessed, or after an explicit
+  `$green-codex` invocation. A simple answer with no applicable rule needs none. This
+  removes the conflict with the rule that a simple answer needs no record.
+- The optional `Stop` hook no longer requests a summary because an answer cites a rule ID.
+  It acts on an armed turn or on a summary heading.
+- `agents/openai.yaml`: the default prompt mentions `$green-codex`.
+- Move `green-claude-mapping.md` to `docs/`. The installed package targets Codex only and
+  keeps the provenance notes in `sources.md` and `reuse-rights.md`.
+- The scanner names its three checked patterns when it finds nothing. It now asks for a
+  review of `SELECT table.*` and of `SELECT * FROM` embedded in Go, Java, JavaScript,
+  Kotlin, PHP, Python, Ruby, Rust, Scala and TypeScript files. These signals never fail a run.
+- Limit the expression rules and the README to Codex; the ChatGPT reuse note is removed.
+
+### Website and README
+
+- The website shows a sample NR summary, the catalogue by family (388 IDs), update, hook,
+  static check and removal steps, frequent questions and the changes of this version,
+  in French and English.
+- Both READMEs document how to update an existing installation.
+
 ### French README
 
 - Add `README.fr.md`, a French translation of the README, with a language switch at the top

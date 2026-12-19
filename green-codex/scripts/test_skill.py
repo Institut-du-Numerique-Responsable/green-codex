@@ -82,6 +82,15 @@ def main():
             raise AssertionError(
                 f"usage-practices.md contains Claude-only or unsupported term: {claude_only_term!r}"
             )
+    # Codex shows this prompt as a starting point; without the mention it would not load the skill.
+    require(METADATA, "$green-codex")
+    # The package targets Codex only: its entry point must not send the agent to another product.
+    skill_contents = SKILL.read_text(encoding="utf-8")
+    for foreign_term in ("cross-agent", "Claude", "Mistral"):
+        if foreign_term in skill_contents:
+            raise AssertionError(f"SKILL.md contains a term foreign to Codex: {foreign_term!r}")
+    if (ROOT / "references" / "green-claude-mapping.md").exists():
+        raise AssertionError("the Green Claude mapping belongs in docs/, outside the installed package")
     print("Green Codex skill checks passed")
 
 

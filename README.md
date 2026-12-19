@@ -18,22 +18,21 @@ BP-AIR, the stakeholder maturity guide and RIA31. See the
 The approach is presented on the INR website (in French):
 [Écoconcevoir avec un assistant de code](https://institutnr.org/ecoconcevoir-avec-un-assistant-de-code).
 
-The current package is version `1.0.0` (see [`VERSION`](VERSION)). Rule identifiers such as
+The current package is version `1.1.0` (see [`VERSION`](VERSION)). Rule identifiers such as
 `CODE-EFF-*` and `LANG-*` belong to this project; they are routing and engineering guidance, not
 official criterion numbers or a compliance score.
 
-## Expression in Codex and ChatGPT
+## Expression in Codex
 
 Green Codex applies [expression and commit-message rules](green-codex/references/expression.md)
-in every language. The skill loads this reference for every task. For ChatGPT, provide
-the standalone instructions in that file as conversation context. Repository changes
-do not update an account's instructions automatically. These are project editorial
+in every language. The skill carries a short form for chat answers and loads this
+reference before writing text that persists. These are project editorial
 conventions, with manual review of actual outputs required.
 
 ## What it covers
 
 The [token sobriety rules](green-codex/references/token-sobriety.md) cover NR-TOK-001
-through NR-TOK-030 for development agents, including Codex, Claude Code and Mistral Vibe.
+through NR-TOK-030 for Codex.
 They define mandatory safeguards, default recommendations, capability-dependent actions
 and a concise session report. Token and cost savings require comparable measurements;
 they do not establish environmental savings.
@@ -206,6 +205,21 @@ extension, invoke `$green-codex` in your request. If the skill does not appear, 
 Codex. Personal skill discovery uses `~/.agents/skills` in the
 [official documentation](https://learn.chatgpt.com/docs/build-skills).
 
+### Update an existing installation
+
+From the cloned repository folder, move the old version out of the skills folder before the
+copy. Pick a backup name that is free.
+
+```bash
+git pull
+mv ~/.agents/skills/green-codex ~/green-codex-backup
+cp -R green-codex ~/.agents/skills/green-codex
+```
+
+Carry your local changes over from the backup, then restart Codex. The path of the optional
+hook stays the same. The [website](https://institut-du-numerique-responsable.github.io/green-codex/en/#maintain)
+also covers the hook, the static check and removal.
+
 Watch the [50-second installation walkthrough](https://institut-du-numerique-responsable.github.io/green-codex/en/#installation-video)
 or read its transcript on the same page.
 
@@ -219,7 +233,7 @@ or read its transcript on the same page.
 - `green-codex/references/rules.md`: complete rules for frontend, backend, data,
   accessibility, web quality, responsible AI, modern architectures, operations and
   language/framework-specific guidance;
-- `green-codex/references/green-claude-mapping.md`: correspondence between the 277 Green Claude 1.5.0
+- `docs/green-claude-mapping.md` (outside the installed package): correspondence between the 277 Green Claude 1.5.0
   rules and Green Codex identifiers, with the status of each rule.
 - `green-codex/references/usage-practices.md`: 15 project-authored practices adapted to Codex,
   with official sources for Codex-specific mechanisms;
@@ -247,7 +261,8 @@ python3 ~/.codex/skills/.system/skill-creator/scripts/quick_validate.py green-co
 
 The repository includes a dependency-free static checker for high-confidence anti-patterns. It
 reports SQL `SELECT *`, media autoplay and unbounded JavaScript polling, with file and line
-references. It intentionally stays conservative: a clean scan is not a compliance claim, and
+references. It asks for a review, without failing, of `SELECT table.*` and of `SELECT * FROM`
+written in a string of Go, Java, JavaScript, Kotlin, PHP, Python, Ruby, Rust, Scala or TypeScript. It intentionally stays conservative: a clean scan is not a compliance claim, and
 performance, energy, accessibility and architecture still require targeted tests or measurements.
 
 ```bash
@@ -261,7 +276,7 @@ additional rules should be added only with a regression test and documented evid
 
 ### End-of-task NR summary
 
-Every task using the skill now requests a concise explanation of the NR actions taken,
+A task that applies or assesses at least one rule ends with a concise explanation of the NR actions taken,
 with rule IDs, user benefits, evidence and unresolved checks. For automation, use
 `green-codex/scripts/nr_summary.py` with a current task record and explicit scan scope.
 It validates the record and reruns the three static checks; it does not certify the other rules.

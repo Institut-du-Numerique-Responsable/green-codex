@@ -2,8 +2,10 @@
 
 La page statique reprend l’identité institutionnelle de l’INR : en-tête blanc,
 logo local, bleu profond et turquoise, accès par besoin et navigation en français.
-Le contenu présente le skill, son installation, les référentiels, les limites des
-vérifications et les licences. Les ancres historiques sont conservées.
+Le contenu présente le skill, son installation et sa mise à jour, le catalogue par
+famille, les référentiels, les limites des vérifications, les questions fréquentes,
+les nouveautés de la version et les licences. L’exemple de l’en-tête montre un bilan NR
+au format réel, signalé comme exemple. Les ancres historiques sont conservées.
 
 ## Choix visuels
 

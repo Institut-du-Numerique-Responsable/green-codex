@@ -68,6 +68,21 @@ def main():
         findings = json.loads(run_checker(sql, "--format", "json").stdout)
         assert len(findings) == 1 and findings[0]["status"] == "FAIL"
 
+        sql.write_text("SELECT o.* FROM orders o JOIN users u ON u.id = o.user_id;\n")
+        report = run_checker(sql, "--format", "json")
+        assert report.returncode == 0
+        assert [item["status"] for item in json.loads(report.stdout)] == ["REVIEW_REQUIRED"]
+
+        embedded = root / "repository.py"
+        embedded.write_text('QUERY = "SELECT * FROM users"\nCOUNT = "SELECT count(*) FROM users"\n')
+        report = run_checker(embedded, "--format", "json")
+        findings = json.loads(report.stdout)
+        assert report.returncode == 0
+        assert len(findings) == 1 and findings[0]["line"] == 1
+        assert findings[0]["rule"] == "DB-EFF-001" and findings[0]["status"] == "REVIEW_REQUIRED"
+        embedded.write_text('QUERY = "SELECT EXISTS (SELECT * FROM users WHERE id = %s)"\n')
+        assert json.loads(run_checker(embedded, "--format", "json").stdout) == []
+
         jsx = root / "example.tsx"
         jsx.write_text('// Example: <video autoPlay />\nconst example = "<video autoPlay />";\nexport const Page = () => <p>No video</p>;\n')
         assert json.loads(run_checker(jsx, "--format", "json").stdout) == []

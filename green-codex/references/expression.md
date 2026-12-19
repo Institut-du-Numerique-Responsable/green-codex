@@ -1,11 +1,11 @@
 # Expression et messages de commit
 
-Ces consignes éditoriales propres à Green Codex s'appliquent à Codex et à ChatGPT
-lorsqu'elles leur sont fournies. Elles couvrent les réponses, les documents rédigés,
+Ces consignes éditoriales propres à Green Codex s'appliquent à Codex.
+Elles couvrent les réponses, les documents rédigés,
 les commentaires de code, les messages de commit et les descriptions de pull request,
 dans toutes les langues. Elles ne constituent pas un critère environnemental.
 
-## Consignes à reprendre dans Codex ou ChatGPT
+## Consignes
 
 - N'utilise jamais de tiret quadratin (Unicode U+2014), dans aucune langue.
   Utilise un point, une virgule, des parenthèses ou un deux-points selon le sens.

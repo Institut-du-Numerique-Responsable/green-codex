@@ -91,8 +91,8 @@ def handle(payload, state_dir):
     message = payload.get("last_assistant_message") or ""
     if not isinstance(message, str):
         raise ValueError("last_assistant_message must be text or null")
-    ids = set(re.findall(r"\b[A-Z][A-Z0-9-]+-\d{2,3}\b", message))
-    scoped = armed or HEADING.search(message) or bool(ids & known_rules())
+    # A rule ID alone is not a signal: an answer that only discusses a rule owes no summary.
+    scoped = armed or HEADING.search(message)
     if not scoped:
         return {}
     missing = check_summary(message)

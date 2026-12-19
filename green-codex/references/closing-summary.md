@@ -107,8 +107,9 @@ do not assume the current conversation has reloaded the configuration.
 [Official hook documentation](https://learn.chatgpt.com/docs/hooks), checked 2026-10-17.
 
 `UserPromptSubmit` arms only the turn whose prompt contains `$green-codex` and reminds the agent
-of the summary fields. `Stop` also recognises a summary heading or known rule ID in the last
-answer. Implicit skill use with neither an ID nor a heading is not detectable by this adapter.
+of the summary fields. `Stop` also recognises a summary heading in the last answer. A rule ID
+without that heading does not request a summary, so an answer may discuss a rule freely.
+Implicit skill use without a heading is not detectable by this adapter.
 An explicit invocation quoted in a prompt can also arm it; this is lexical detection, not intent
 classification. Other turns pass through. A later unrelated prompt resets the explicit scope.
 
