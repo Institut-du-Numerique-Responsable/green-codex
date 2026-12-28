@@ -84,6 +84,9 @@ Traslade sus cambios locales desde la copia de seguridad y, después, reinicie C
 del hook opcional no cambia. El [sitio web](https://institut-du-numerique-responsable.github.io/green-codex/en/#maintain)
 (en inglés) también trata el hook, la comprobación estática y la desinstalación.
 
+La guía para usuarios y colaboradores existe en [inglés](docs/guide/en/index.md) y en
+[francés](docs/guide/fr/index.md).
+
 ## Ejemplos de solicitudes
 
 | Usted pide | Green Codex hace |

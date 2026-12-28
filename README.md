@@ -83,6 +83,9 @@ Carry your local changes over from the backup, then restart Codex. The path of t
 hook stays the same. The [website](https://institut-du-numerique-responsable.github.io/green-codex/en/#maintain)
 also covers the hook, the static check and removal.
 
+The user and contributor guide exists in [English](docs/guide/en/index.md) and
+[French](docs/guide/fr/index.md).
+
 ## Example requests
 
 | You ask | Green Codex does |

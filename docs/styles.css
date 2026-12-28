@@ -156,3 +156,17 @@ code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
   .catalogue tbody th { width: auto; min-width: 12rem; }
   .catalogue td:nth-child(2) { min-width: 14rem; }
 }
+
+.guide { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 4rem; padding-block: 2.5rem 4.5rem; }
+.guide h1 { font-size: clamp(2rem, 3.4vw, 2.9rem); }
+.guide h2 { font-size: 1.6rem; margin: 2.75rem 0 1rem; }
+.guide li { max-width: 70ch; margin-bottom: .4rem; }
+.guide .table-scroll { margin-bottom: 1.5rem; }
+.guide .catalogue td { color: var(--ink); }
+.guide :not(pre) > code { overflow-wrap: anywhere; }
+.guide-nav { font-size: .95rem; }
+.guide-nav p { font-weight: 700; color: var(--teal); margin-bottom: .4rem; }
+.guide-nav ul { list-style: none; padding: 0; margin: 0 0 1.5rem; }
+.guide-nav a { display: block; padding: .3rem 0; }
+.guide-nav [aria-current] { color: var(--ink); font-weight: 700; text-decoration: none; }
+@media (max-width: 900px) { .guide { grid-template-columns: 1fr; gap: 1.5rem; } }

@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### User and contributor guide
+
+- Add a guide of 12 pages in French and English in `docs/guide/`: installation, findings,
+  recipes, languages, frameworks, token sobriety, FAQ, contribution, rules and architecture.
+- `scripts/build_guide.py` writes its HTML pages when the site is deployed;
+  `scripts/publish-wiki.py` copies the same sources to the GitHub wiki.
+- `scripts/test_guide.py` runs in CI. It reports a missing translation, a broken internal link,
+  a stale rule count or a page absent from the sitemap.
+
 ### README in four languages
 
 - Restructure the README: quick start first, example requests, the catalogue by family,

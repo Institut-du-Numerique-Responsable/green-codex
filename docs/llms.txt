@@ -6,6 +6,8 @@
 - Repository: https://github.com/Institut-du-Numerique-Responsable/green-codex
 - Website (French): https://institut-du-numerique-responsable.github.io/green-codex/
 - Website (English): https://institut-du-numerique-responsable.github.io/green-codex/en/
+- Guide (French): https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/
+- Guide (English): https://institut-du-numerique-responsable.github.io/green-codex/guide/en/
 - Presentation in French: https://institutnr.org/ecoconcevoir-avec-un-assistant-de-code
 - Version: see https://github.com/Institut-du-Numerique-Responsable/green-codex/blob/main/VERSION
 
