@@ -7,6 +7,8 @@ title: "Write an eco-design rule for Green Codex"
 description: "Choose the source, write the rule, register it, evaluate it and run the tests: add a rule to the Green Codex catalogue."
 ---
 
+A Green Codex rule is an identifier and an instruction in English, in `references/rules.md`. It says when to act, what to change and how to prove it.
+
 ## 1. Check the need
 
 First look for a similar rule in the [catalogue](https://github.com/Institut-du-Numerique-Responsable/green-codex/blob/main/green-codex/references/rules.md). Extend it rather than creating a second one for the same requirement.

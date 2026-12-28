@@ -7,6 +7,8 @@ title: "RGESN, GR491, Opquast, RGAA et chartes dans Green Codex"
 description: "Le rôle de chaque référentiel et guide de l'INR dans Green Codex, quand Codex les consulte et ce qui demande un audit humain."
 ---
 
+Green Codex s'appuie sur le RGESN, le GR491, Opquast et le RGAA. Codex ouvre aussi les chartes de l'INR, le RIA31 et la démarche des 3U selon la tâche.
+
 ## Les référentiels qui guident les règles
 
 | Référentiel | Usage dans Green Codex |

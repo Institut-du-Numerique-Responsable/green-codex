@@ -7,6 +7,8 @@ title: "Install Green Codex in Codex"
 description: "Copy the Green Codex skill into your personal folder, make a first request, then update or remove it."
 ---
 
+To install Green Codex, copy its folder into `~/.agents/skills/`. Then write `$green-codex` at the start of a request so that Codex applies its responsible digital rules.
+
 ## 1. Install
 
 You need Git and Codex, on macOS or Linux.

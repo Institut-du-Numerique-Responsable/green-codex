@@ -7,6 +7,8 @@ title: "Architecture et évaluations de Green Codex"
 description: "Organisation du dépôt, scripts Python, hook, site et évaluations comportementales de Green Codex, pour les contributeurs."
 ---
 
+Green Codex est un skill en Markdown, accompagné de scripts Python sans dépendance. Des scénarios d'évaluation servent à comparer les réponses de Codex avant et après un changement.
+
 ## Le dépôt
 
 | Dossier ou fichier | Contenu |

@@ -7,6 +7,8 @@ title: "Green Codex architecture and evaluations"
 description: "Repository layout, Python scripts, hook, site and behavioural evaluations of Green Codex, for contributors."
 ---
 
+Green Codex is a Markdown skill with Python scripts that need no dependency. Evaluation scenarios let you compare Codex answers before and after a change.
+
 ## The repository
 
 | Folder or file | Content |

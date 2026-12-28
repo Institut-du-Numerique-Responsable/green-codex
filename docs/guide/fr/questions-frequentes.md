@@ -7,19 +7,21 @@ title: "Questions fréquentes sur Green Codex"
 description: "Skill introuvable, hook inactif, contrôle statique, conformité, confidentialité et licence : les réponses sur Green Codex."
 ---
 
-## Codex ne trouve pas le skill
+Cette page répond aux questions courantes sur Green Codex : skill introuvable, règles non appliquées, hook muet, confidentialité, carbone et conformité au RGESN.
+
+## Pourquoi Codex ne trouve-t-il pas le skill ?
 
 Vérifiez que `~/.agents/skills/green-codex/SKILL.md` existe, puis redémarrez Codex. Le dossier copié doit contenir `SKILL.md` à sa racine.
 
-## Codex n'applique pas les règles
+## Pourquoi Codex n'applique-t-il pas les règles ?
 
 Codex choisit le skill d'après votre demande. Écrivez `$green-codex` pour le charger à coup sûr.
 
-## Le hook ne réagit pas
+## Pourquoi le hook ne réagit-il pas ?
 
 Ouvrez `/hooks` dans Codex et approuvez les deux entrées. Le hook agit après un appel à `$green-codex` ou sur une réponse qui contient un titre `Bilan NR`.
 
-## Le contrôle statique signale du code correct
+## Que faire si le contrôle statique signale du code correct ?
 
 Le script cherche des motifs et ne connaît pas votre contexte. Un `REVIEW_REQUIRED` vous demande de juger. Pour un `FAIL` injustifié, [ouvrez une issue](https://github.com/Institut-du-Numerique-Responsable/green-codex/issues/new/choose) avec un exemple minimal.
 
@@ -56,7 +58,7 @@ Conservez les attributions. Le fichier [LICENSE](https://github.com/Institut-du-
 
 L'INR maintient [Green Claude](https://github.com/Institut-du-Numerique-Responsable/green-claude) pour Claude Code et [Green Vibe](https://github.com/Institut-du-Numerique-Responsable/green-vibe) pour Mistral Vibe.
 
-## Ma question n'est pas ici
+## Où poser une autre question ?
 
 - [Ouvrez une issue](https://github.com/Institut-du-Numerique-Responsable/green-codex/issues/new/choose) pour une question, un bug ou une idée.
 - Pour une faille de sécurité, suivez la [politique de sécurité](https://github.com/Institut-du-Numerique-Responsable/green-codex/blob/main/SECURITY.md), sans issue publique.

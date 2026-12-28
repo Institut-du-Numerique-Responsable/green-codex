@@ -3,9 +3,11 @@ ref: contributing
 order: 10
 section: contributors
 nav: "Contribuer"
-title: "Contribuer à Green Codex"
+title: "Contribuer à Green Codex : issues, tests et pull requests"
 description: "Corriger une règle, une page ou une traduction de Green Codex : préparer son poste, lancer les tests et ouvrir une pull request."
 ---
+
+Vous pouvez aider Green Codex en signalant un constat injustifié, en proposant une règle ou en corrigeant ce guide. Cette page donne les tests à lancer et les étapes de la pull request.
 
 ## Choisir une contribution
 

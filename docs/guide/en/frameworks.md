@@ -7,6 +7,8 @@ title: "RGESN, GR491, Opquast, RGAA and charters in Green Codex"
 description: "The role of each framework and INR guide in Green Codex, when Codex consults them and what requires a human audit."
 ---
 
+Green Codex draws on RGESN, GR491, Opquast and RGAA. Codex also opens the INR charters, RIA31 and the 3U approach, depending on the task.
+
 ## The frameworks that guide the rules
 
 | Framework | Use in Green Codex |

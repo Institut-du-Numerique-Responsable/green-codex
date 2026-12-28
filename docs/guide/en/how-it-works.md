@@ -7,6 +7,8 @@ title: "How Green Codex guides Codex towards leaner services"
 description: "Method, rule families, statuses and limits: what the Green Codex skill does and what it leaves to your judgement."
 ---
 
+Green Codex gives Codex a five-step method: scope the request, choose the useful rules, propose an action, prove it and preserve the quality of the service.
+
 ## The method
 
 1. **Set the scope.** Codex identifies the request: a targeted change, a review or a full audit.

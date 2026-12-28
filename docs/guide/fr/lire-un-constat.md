@@ -7,6 +7,8 @@ title: "Lire un constat et un bilan Green Codex"
 description: "PASS, FAIL, REVIEW_REQUIRED : le sens de chaque statut, le format d'un constat et le contenu du bilan NR de fin de tâche."
 ---
 
+Un constat Green Codex associe une règle, un fichier et une ligne à l'un de trois statuts : `PASS`, `FAIL` ou `REVIEW_REQUIRED`. Il propose une action et une façon de la vérifier.
+
 ## Un constat, ligne par ligne
 
 ```text

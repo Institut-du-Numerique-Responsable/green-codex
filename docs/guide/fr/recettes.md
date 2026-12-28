@@ -7,6 +7,8 @@ title: "Demandes et commandes Green Codex à copier"
 description: "Relire une PR, auditer un service, lancer le contrôle statique, l'ajouter à GitHub Actions ou activer le hook du bilan NR."
 ---
 
+Ces demandes et commandes Green Codex servent à relire un changement, auditer un service ou contrôler un projet sans appeler de modèle. Copiez celle qui correspond à votre besoin.
+
 ## Demandes à Codex
 
 Commencez chaque demande par `$green-codex`.

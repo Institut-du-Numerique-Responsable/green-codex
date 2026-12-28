@@ -7,6 +7,8 @@ title: "Green Codex requests and commands to copy"
 description: "Review a PR, audit a service, run the static check, add it to GitHub Actions or enable the NR summary hook."
 ---
 
+Use these Green Codex requests and commands to review a change, audit a service or check a project without calling a model. Copy the one that fits your need.
+
 ## Requests to Codex
 
 Start each request with `$green-codex`.

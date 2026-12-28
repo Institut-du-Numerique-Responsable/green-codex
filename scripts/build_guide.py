@@ -4,6 +4,7 @@
 GitHub Pages serves docs/ without a Markdown engine, so pages.yml runs this script before upload.
 """
 import html
+import json
 import re
 from pathlib import Path
 
@@ -90,6 +91,19 @@ def render(body, table_label):
     return "\n".join(out)
 
 
+def structured_data(page, home):
+    publisher = {"@type": "Organization", "name": "Institut du Numérique Responsable", "url": "https://institutnr.org/"}
+    trail = [("Green Codex", SITE), ("Guide", home["url"])] + ([] if page is home else [(page["nav"], page["url"])])
+    graph = [
+        {"@type": "TechArticle", "headline": page["title"], "description": page["description"], "url": page["url"],
+         "inLanguage": page["lang"], "publisher": publisher},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": i, "name": name, "item": url} for i, (name, url) in enumerate(trail, 1)]},
+    ]
+    text = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
+    return text.replace("<", "\\u003c")
+
+
 def page_html(page, pages):
     lang, text = page["lang"], TEXT[page["lang"]]
     same = {other["lang"]: other for other in pages if other["ref"] == page["ref"]}
@@ -105,6 +119,7 @@ def page_html(page, pages):
             for item in pages if item["lang"] == lang and item["section"] == section)
         menu += f"<p>{label}</p><ul>{items}</ul>"
     source = page["path"].relative_to(ROOT).as_posix()
+    home = next(item for item in pages if item["lang"] == lang and item["ref"] == "home")
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -123,6 +138,7 @@ def page_html(page, pages):
   <meta property="og:url" content="{page["url"]}">
   <meta property="og:image" content="{SITE}images/og-image.svg">
   <link rel="stylesheet" href="../../styles.css">
+  <script type="application/ld+json">{structured_data(page, home)}</script>
 </head>
 <body>
 <a class="skip-link" href="#content">{text["skip"]}</a>

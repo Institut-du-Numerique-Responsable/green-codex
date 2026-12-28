@@ -7,6 +7,8 @@ title: "Comment Green Codex guide Codex vers des services plus sobres"
 description: "Démarche, familles de règles, statuts et limites : ce que fait le skill Green Codex et ce qu'il laisse à votre jugement."
 ---
 
+Green Codex donne à Codex une démarche en cinq étapes : délimiter la demande, choisir les règles utiles, proposer une action, la prouver et préserver la qualité du service.
+
 ## La démarche
 
 1. **Délimiter.** Codex cerne la demande : une modification ciblée, une revue ou un audit complet.

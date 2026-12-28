@@ -7,6 +7,8 @@ title: "Écrire une règle d'écoconception pour Green Codex"
 description: "Choisir la source, rédiger la règle, l'enregistrer, l'évaluer et lancer les tests : ajouter une règle au catalogue Green Codex."
 ---
 
+Une règle Green Codex tient en un identifiant et une consigne en anglais, dans `references/rules.md`. Elle dit quand agir, quoi changer et comment le prouver.
+
 ## 1. Vérifier le besoin
 
 Cherchez d'abord une règle voisine dans le [catalogue](https://github.com/Institut-du-Numerique-Responsable/green-codex/blob/main/green-codex/references/rules.md). Complétez-la plutôt que d'en créer une seconde pour la même exigence.

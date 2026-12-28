@@ -7,6 +7,8 @@ title: "Read a Green Codex finding and closing summary"
 description: "PASS, FAIL, REVIEW_REQUIRED: the meaning of each status, the format of a finding and the content of the NR summary."
 ---
 
+A Green Codex finding links a rule, a file and a line to one of three statuses: `PASS`, `FAIL` or `REVIEW_REQUIRED`. It proposes an action and a way to check it.
+
 ## A finding, line by line
 
 ```text
