@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Security contact
+
+- Publish `/.well-known/security.txt`: the Pages workflow skipped hidden folders, so the
+  address listed in the sitemap returned 404.
+- Rewrite the file in the RFC 9116 format, with a contact address that exists.
+
 ### User and contributor guide
 
 - Add a guide of 12 pages in French and English in `docs/guide/`: installation, findings,
