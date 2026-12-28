@@ -3,11 +3,11 @@ ref: architecture
 order: 12
 section: contributors
 nav: "Architecture and evaluations"
-title: "Green Codex architecture and evaluations"
-description: "Repository layout, Python scripts, hook, site and behavioural evaluations of Green Codex, for contributors."
+title: "Green Codex architecture and skill evaluation"
+description: "How the Green Codex repository is organised, what each script and the hook do, and how to compare Codex answers before and after a change."
 ---
 
-Green Codex is a Markdown skill with Python scripts that need no dependency. Evaluation scenarios let you compare Codex answers before and after a change.
+Green Codex consists of Markdown files that Codex reads, plus a few Python scripts with no dependencies. The hard part of such a project is knowing whether a change really improves the model's answers, so 37 evaluation scenarios let you compare them before and after.
 
 ## The repository
 
@@ -21,6 +21,8 @@ Green Codex is a Markdown skill with Python scripts that need no dependency. Eva
 | `docs/` | The site, including this guide |
 | `scripts/` | The repository tools: site, version, images |
 
+Codex loads all of `SKILL.md` as soon as the skill is called, which is a good reason to keep it short. That file then points Codex to the sections of `references/` that the task needs.
+
 ## The skill scripts
 
 | Script | Role |
@@ -31,46 +33,39 @@ Green Codex is a Markdown skill with Python scripts that need no dependency. Eva
 | `install_nr_hook.py` | Adds the hook to the Codex configuration |
 | `run_evals.py` | Checks recorded responses |
 
-They use only the Python standard library. `nr_summary.py` reads the identifiers from `references/`: a well-formed rule is recognised without any other declaration.
+They all make do with the Python standard library. `nr_summary.py` finds the identifiers directly in `references/`, so a rule in the right format is recognised without being declared anywhere else.
 
 ## The hook
 
-| Event | Effect |
-| --- | --- |
-| `UserPromptSubmit` | Detects `$green-codex` and recalls the summary fields |
-| `Stop` | Looks for these fields in the answer and requests at most one correction |
+The hook responds to two Codex events. When you send a request (`UserPromptSubmit`), it detects `$green-codex` and recalls the fields of the summary. When Codex finishes its answer (`Stop`), it looks for those fields and asks for one correction at most.
 
-The hook keeps a turn identifier in `~/.codex/green-codex-hook-state`. It stores neither your request nor the answer.
+In between, it has to remember the current turn. For that it keeps an identifier in `~/.codex/green-codex-hook-state`, and stores neither your request nor the answer.
 
 ## The evaluations
 
-The `evals/cases.json` catalogue contains 37 scenarios. A scenario asks Codex a question and describes what a good answer contains. Its presence does not prove that Codex answers it well.
+The file `evals/cases.json` contains 37 scenarios. Each one asks Codex a question and describes what a good answer should contain. The existence of a scenario does not prove that Codex answers it well; for that, someone has to collect real answers and have them read.
 
-| Level | What it shows |
-| --- | --- |
-| Catalogue tests | The scenarios are well formed and cite existing rules |
-| `FORMAT` | The answer contains the expected identifiers and terms |
-| `SEMANTIC` | A person reviewed the reasoning of this exact answer |
+Three levels of checking complement each other:
+
+- the catalogue tests verify that the scenarios are well formed and cite rules that exist;
+- the `FORMAT` level verifies that an answer contains the expected identifiers and terms;
+- the `SEMANTIC` level means that a person has reviewed the reasoning of that particular answer.
 
 To evaluate a change:
 
-1. Ask Codex the same question with the old and the new version of the skill, in a fresh session.
-2. Record the actual answers, the model, the date and the settings.
-3. Have another person review the answers.
+1. Ask Codex the same question with the old version of the skill, then the new one, each time in a fresh session.
+2. Record the answers as they are, with the model, the date and the settings.
+3. Have someone else review them.
 4. Run `run_evals.py`.
 
 The [full procedure](https://github.com/Institut-du-Numerique-Responsable/green-codex/blob/main/evals/README.md) gives the command and the file format.
 
 ## The site and the wiki
 
-| Source | Result |
-| --- | --- |
-| `docs/index.html`, `docs/en/index.html` | Home page, written by hand |
-| `docs/guide/*/*.md` | HTML pages of this guide, produced by `scripts/build_guide.py` at deployment |
-| `docs/guide/*/*.md` | GitHub wiki, copied by `scripts/publish-wiki.py` |
+The home page of the site is written by hand, in `docs/index.html` and `docs/en/index.html`. The pages of this guide start from the Markdown in `docs/guide/`: `scripts/build_guide.py` turns them into HTML at deployment, and `scripts/publish-wiki.py` copies them to the GitHub wiki. That is why the generated HTML is not in the repository.
 
-The `pages.yml` workflow publishes the site at each change to `docs/` on `main`. The repository does not contain the HTML pages of the guide.
+The `pages.yml` workflow publishes the site whenever `docs/` changes on `main`.
 
 ## Publish a version
 
-`VERSION` must match the `vX.Y.Z` tag. `scripts/verify-version-release.sh` checks it in CI.
+The number in `VERSION` must match the `vX.Y.Z` tag. In CI, `scripts/verify-version-release.sh` rejects the release if they differ.

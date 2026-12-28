@@ -3,11 +3,23 @@ ref: languages
 order: 6
 section: users
 nav: "Langages"
-title: "Règles d'écoconception par langage et framework"
-description: "Java, Python, JavaScript, SQL, React, Rust et 23 autres : les familles de règles Green Codex pour vos langages et frameworks."
+title: "Écoconception : les 29 langages et frameworks couverts"
+description: "Java, Python, JavaScript, SQL, React, Rust et d'autres : les règles d'écoconception que Green Codex applique à votre langage, avec des exemples."
 ---
 
-Green Codex couvre 29 langages et frameworks. Codex les repère grâce aux extensions, aux manifestes et à la configuration, puis lit les règles correspondantes.
+Green Codex a des règles propres à 29 langages et frameworks, de Java et Python à React ou Rust. Vous n'avez rien à configurer : Codex reconnaît les technologies de votre projet grâce aux extensions de fichiers, aux manifestes et à la configuration, puis lit les règles correspondantes.
+
+## Trois exemples de règles
+
+Chaque règle porte sur une habitude coûteuse, connue dans l'écosystème concerné. En voici trois, telles que Codex peut vous les citer :
+
+| Règle | Ce qu'elle demande |
+| --- | --- |
+| `LANG-JAVA-006` | En JPA, charger les associations parcourues par une boucle avec `JOIN FETCH` ou `@EntityGraph` |
+| `DB-EFF-001` | Nommer les colonnes utiles à la place de `SELECT *` |
+| `CODE-EFF-004` | Lire un gros fichier en flux ou par pages |
+
+La première est propre à Java. Les deux autres font partie des règles générales, qui s'appliquent quel que soit le langage. Le texte complet se trouve dans le [catalogue technique](https://github.com/Institut-du-Numerique-Responsable/green-codex/blob/main/green-codex/references/rules.md), en anglais.
 
 ## Langages
 
@@ -47,22 +59,14 @@ Green Codex couvre 29 langages et frameworks. Codex les repère grâce aux exten
 | Astro | `LANG-ASTRO-*` | 3 |
 | Solid | `LANG-SOLID-*` | 4 |
 
-Le [catalogue technique](https://github.com/Institut-du-Numerique-Responsable/green-codex/blob/main/green-codex/references/rules.md) (en anglais) donne le texte de chaque règle.
+Le nombre de règles ne dit rien de la qualité d'un langage. Il reflète ce que le projet a documenté jusqu'ici.
 
-## Exemples
-
-| Règle | Ce qu'elle demande |
-| --- | --- |
-| `LANG-JAVA-006` | En JPA, charger les associations parcourues par une boucle avec `JOIN FETCH` ou `@EntityGraph` |
-| `DB-EFF-001` | Nommer les colonnes utiles à la place de `SELECT *` |
-| `CODE-EFF-004` | Lire un gros fichier en flux ou par pages |
+Repérer une technologie ne rend pas non plus toutes ses règles applicables. Un service Node.js sans interface utilise JavaScript, mais une règle sur le DOM ne le concerne pas, et Codex doit l'écarter.
 
 ## Architectures
 
-Des règles `ARCH-*` traitent aussi le serverless, l'edge, le mobile hors ligne, l'IoT, l'embarqué, les systèmes distribués, le NoSQL et les plateformes de données.
+Certains contextes ont des contraintes qui dépassent le langage. Les règles `ARCH-*` traitent le serverless, l'edge, le mobile hors ligne, l'IoT, l'embarqué, les systèmes distribués, le NoSQL et les plateformes de données.
 
 ## Votre langage n'est pas dans la liste
 
-Codex applique les règles générales `CODE-*`, `API-*` et `DB-*`, et signale cette limite. Vous pouvez aussi [proposer une famille de règles](ecrire-une-regle.md).
-
-Repérer une technologie ne rend pas toutes ses règles applicables. Une règle sur le DOM ne concerne pas un service Node.js sans interface.
+Codex peut quand même vous aider. Il applique les règles générales `CODE-*`, `API-*` et `DB-*`, et vous signale qu'il n'a rien de plus précis. Si vous connaissez bien ce langage, vous pouvez [proposer une famille de règles](ecrire-une-regle.md).

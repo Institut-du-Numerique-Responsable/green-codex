@@ -3,21 +3,21 @@ ref: how
 order: 3
 section: users
 nav: "How it works"
-title: "How Green Codex guides Codex towards leaner services"
-description: "Method, rule families, statuses and limits: what the Green Codex skill does and what it leaves to your judgement."
+title: "How Green Codex guides OpenAI Codex"
+description: "What Codex does with Green Codex: scope the request, pick from 388 rules, suggest a change and back it with evidence. Includes what the skill cannot do."
 ---
 
-Green Codex gives Codex a five-step method: scope the request, choose the useful rules, propose an action, prove it and preserve the quality of the service.
+Green Codex gives Codex a method and a catalogue of 388 rules. Codex works out the scope of your request, picks the rules that apply, suggests a change and shows how to verify it. It does this by reading your project, so apart from one small checking script, the judgement is the model's.
 
 ## The method
 
-1. **Set the scope.** Codex identifies the request: a targeted change, a review or a full audit.
-2. **Select the rules.** It reads the sections that match your files and technologies, without loading the whole catalogue.
-3. **Propose an action.** Each selected rule leads to a concrete change or confirms the current code.
-4. **Prove it.** Each assessed rule gets a status, with its evidence and a way to check it.
-5. **Preserve.** No optimisation may reduce security, correctness, accessibility or privacy.
+1. **Set the scope.** Codex tells a targeted change from a review or a full audit. Fixing a button should not trigger an examination of the whole service.
+2. **Select the rules.** It reads the sections that match your files and technologies. Loading the entire catalogue for each task would waste tokens.
+3. **Propose an action.** Each selected rule leads to a concrete change, or confirms that the current code is fine.
+4. **Show the evidence.** Each assessed rule gets a status, with what supports it and a way to check it.
+5. **Protect the rest.** An optimisation is not acceptable if it harms security, correctness, accessibility or privacy.
 
-For a whole service, Codex starts with the 3U: useful, used, usable. Fast code for a useless feature is still waste.
+For a whole service, Codex starts with a broader question, known as the 3U: is the service useful, used and usable? Very fast code behind a feature nobody opens is still waste.
 
 ## The catalogue
 
@@ -33,26 +33,22 @@ For a whole service, Codex starts with the 3U: useful, used, usable. Fast code f
 | [Responsible AI, RIA31](https://github.com/Institut-du-Numerique-Responsable/green-codex/blob/main/green-codex/references/ria31.md) | `RIA-*` | 41 |
 | Total | | 388 |
 
-These identifiers belong to the project. They do not reuse the official numbering of the frameworks.
+These identifiers are the project's own and do not follow the official numbering of the frameworks. If you quote a finding in a formal document, trace it back to the original criterion.
 
 ## The static check
 
-The `check_sobriety.py` script looks for three patterns in your files, without calling a model:
+The skill also contains a script, `check_sobriety.py`, that calls no model. It gives the same answer on each run, which makes it handy in continuous integration. The price is that it knows only three patterns:
 
-- an SQL projection that is too wide (`SELECT *`);
-- media that plays automatically;
+- an SQL query that asks for all the columns (`SELECT *`);
+- audio or video that starts on its own;
 - periodic polling in JavaScript.
 
-Codex assesses the other rules by reading your project and your evidence.
+All the other rules rely on Codex's judgement, based on your project and the evidence you give it.
 
-## What Green Codex does not do
+## Limits
 
-- It does not measure energy or carbon.
-- It does not certify compliance with RGESN, RGAA or the European AI regulation.
-- It does not call any language, framework or host "green".
-- It does not replace human decisions such as purchasing, training and adoption.
+Green Codex measures neither energy nor carbon, and it does not certify compliance with RGESN, RGAA or the European AI regulation. Nor will you see it call a language, a framework or a host "green", since the effect of a technology depends on how it is used.
 
-## Go further
+Some decisions stay with you. Codex can prepare the analysis behind a purchase, but it does not choose the supplier, train your teams or vouch that they have adopted a practice.
 
-- [Frameworks](frameworks.md)
-- [Architecture and evaluations](architecture-and-evaluations.md), for contributors
+[Frameworks](frameworks.md) describes the texts behind the rules. To see how the project checks that the skill really changes the answers, read [Architecture and evaluations](architecture-and-evaluations.md).

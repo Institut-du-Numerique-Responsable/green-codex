@@ -3,15 +3,15 @@ ref: recipes
 order: 5
 section: users
 nav: "Recipes"
-title: "Green Codex requests and commands to copy"
-description: "Review a PR, audit a service, run the static check, add it to GitHub Actions or enable the NR summary hook."
+title: "Green Codex recipes: prompts, CI check and hook"
+description: "Prompts to copy for a review or an audit with Green Codex, the static check in GitHub Actions, and the hook that verifies the NR summary."
 ---
 
-Use these Green Codex requests and commands to review a change, audit a service or check a project without calling a model. Copy the one that fits your need.
+Here are the Green Codex requests and commands people need most often. The first ones are prompts for Codex, for a review or an audit. The others run scripts on your machine or in your continuous integration, and none of those scripts calls an AI model.
 
 ## Requests to Codex
 
-Start each request with `$green-codex`.
+Start with `$green-codex`, then ask the way you normally would. You can use these as they are:
 
 | Your goal | Your request |
 | --- | --- |
@@ -21,17 +21,17 @@ Start each request with `$green-codex`.
 | Assess an AI agent | Review this AI support agent against the responsible AI charter. |
 | Compare two options | Compare these two image formats for our pages. |
 
-Give the need, the constraints and the test command. Codex will spend less time searching.
+The answers get better when you add the need, the constraints and the test command, because Codex does not have to guess them or search the project to find them.
 
 ## Check a project without a model
 
-You need Python 3.10 or later. From the project root:
+The checking script needs Python 3.10 or later. Run it from the project root:
 
 ```bash
 python3 ~/.agents/skills/green-codex/scripts/check_sobriety.py --path .
 ```
 
-Add `--format json` to process the output with a program.
+It prints its findings as text. If another program has to read them, add `--format json`. The exit code sums up the result:
 
 | Exit code | Meaning |
 | --- | --- |
@@ -39,11 +39,11 @@ Add `--format json` to process the output with a program.
 | `1` | At least one `FAIL` |
 | `2` | Incomplete check, for example a missing path |
 
-The script checks three patterns. An empty result does not prove compliance.
+Remember that this script looks for three patterns only, described in [How it works](how-it-works.md#the-static-check). An empty result does not prove compliance.
 
 ## Add the check to GitHub Actions
 
-This workflow fails when the script finds a `FAIL`. It calls no model and needs no key.
+This workflow runs the same script on each pull request and fails as soon as it finds a `FAIL`. No model is involved, so you have no API key to provide.
 
 ```yaml
 name: Sobriety check
@@ -62,19 +62,19 @@ jobs:
         run: python3 "$RUNNER_TEMP/green-codex/green-codex/scripts/check_sobriety.py" --path .
 ```
 
-`--branch v1.1.0` pins the version: the result does not change without your approval.
+The `--branch v1.1.0` option pins the version. Without it, a new rule could make your pull requests fail overnight; with it, you choose when to move to another version.
 
 ## Enable the summary hook
 
-This optional hook checks that the NR summary contains its fields. It requests at most one correction and does not judge whether the evidence is true.
+Codex may leave out a field of the [NR summary](read-a-finding.md#the-nr-summary). This optional hook checks for that and asks for one correction at most. It looks at whether the fields are present and does not judge whether the evidence is true.
 
 ```bash
 python3 ~/.agents/skills/green-codex/scripts/install_nr_hook.py
 python3 ~/.agents/skills/green-codex/scripts/install_nr_hook.py --apply
 ```
 
-The first command prints the configuration. The second writes it to `~/.codex/hooks.json`, after backing up the existing file. Then open `/hooks` in Codex to review and trust both entries. Without your approval, Codex does not run them.
+The first command shows you the configuration and changes nothing. The second writes it to `~/.codex/hooks.json`, after backing up the existing file. One step remains: open `/hooks` in Codex, review the two entries and trust them. Codex does not run them without your approval.
 
 ## Produce a verifiable summary
 
-For automation, the `nr_summary.py` script validates a task record and reruns the static check. The [summary guide](https://github.com/Institut-du-Numerique-Responsable/green-codex/blob/main/green-codex/references/closing-summary.md) gives the JSON format, the command and its limits. The script prints its summary in French.
+If you automate tasks, the `nr_summary.py` script validates a record of what was done and reruns the static check, which leaves you a trace that someone can verify later. The [summary guide](https://github.com/Institut-du-Numerique-Responsable/green-codex/blob/main/green-codex/references/closing-summary.md) gives the JSON format, the command and its limits. Note that the script prints its summary in French.

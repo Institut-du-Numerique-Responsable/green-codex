@@ -3,13 +3,13 @@ ref: read
 order: 4
 section: users
 nav: "Read a finding"
-title: "Read a Green Codex finding and closing summary"
-description: "PASS, FAIL, REVIEW_REQUIRED: the meaning of each status, the format of a finding and the content of the NR summary."
+title: "Read a Green Codex finding and decide what to do"
+description: "What PASS, FAIL and REVIEW_REQUIRED mean in a Green Codex review, which findings to handle first, and how to read the NR summary that ends a task."
 ---
 
-A Green Codex finding links a rule, a file and a line to one of three statuses: `PASS`, `FAIL` or `REVIEW_REQUIRED`. It proposes an action and a way to check it.
+A Green Codex finding ties a rule to a precise place in the project and gives it a status: `PASS`, `FAIL` or `REVIEW_REQUIRED`. Codex adds what it observed, the change it suggests and how to verify it, so you have what you need to disagree as well as to follow.
 
-## A finding, line by line
+## An annotated example
 
 ```text
 REVIEW_REQUIRED SERVICE-EFF-001 at docs/specs/dashboard.md:12
@@ -20,33 +20,32 @@ Verification: usage tally on the current page, then request count before and aft
 
 | Element | Meaning |
 | --- | --- |
-| `REVIEW_REQUIRED` | Status of the finding |
-| `SERVICE-EFF-001` | Assessed rule |
-| `docs/specs/dashboard.md:12` | File and line, or evidence about the service |
+| `REVIEW_REQUIRED` | The status of the finding |
+| `SERVICE-EFF-001` | The rule assessed |
+| `docs/specs/dashboard.md:12` | The file and line, or evidence about the service |
 | Second line | What Codex observed |
-| `Action` | The proposed change |
+| `Action` | The change it suggests |
 | `Verification` | How to check the result |
 
-## The statuses
+Here, Codex read in a specification that the figures refresh every five seconds. Nothing shows that users need this, and nothing shows that they don't, so it hands the question back to you.
 
-| Status | Meaning |
-| --- | --- |
-| `PASS` | The evidence is sufficient within the stated scope |
-| `FAIL` | Codex found a violation and can show it |
-| `REVIEW_REQUIRED` | Evidence, a test or a decision is missing |
+## What the statuses say
 
-Missing evidence does not establish a fault. A rule that does not apply does not get `PASS`: Codex excludes it and, in a full audit, explains why.
+- `PASS`: the evidence is sufficient, within the scope Codex states.
+- `FAIL`: Codex found a violation and can show it to you.
+- `REVIEW_REQUIRED`: evidence, a test or a decision is missing.
 
-## Choose what to handle
+Missing evidence does not establish a fault. With `REVIEW_REQUIRED`, Codex is flagging something it cannot settle alone. As for a rule that has nothing to do with your project, it does not get a `PASS`, which would flatter the result. Codex leaves it out and, in a full audit, explains why.
 
-1. Read the `FAIL` findings and open the cited lines.
-2. For each `REVIEW_REQUIRED`, look for the missing evidence or decide who can provide it.
-3. Start with the most used journeys and the reversible changes.
-4. Run the stated verification again after the fix.
+## Where to start
+
+Begin with the `FAIL` findings: open the lines cited and make sure the problem is real. For each `REVIEW_REQUIRED`, ask yourself who has the missing information. It may be in your usage statistics, or with the person who asked for the feature.
+
+If the list is long, put the busiest user journeys and the changes that are easy to undo at the top. After a fix, run the verification given in the finding again.
 
 ## The NR summary
 
-NR stands for "numérique responsable", responsible digital practices. A task that applies or assesses a rule ends with a short summary:
+NR stands for "numérique responsable", French for responsible digital practices. When a task has applied or assessed at least one rule, Codex ends with a short summary, so a colleague can understand what was done without rereading the conversation.
 
 | Field | Content |
 | --- | --- |
@@ -57,6 +56,6 @@ NR stands for "numérique responsable", responsible digital practices. A task th
 
 A simple answer needs no summary.
 
-## Claim a gain
+## Before you claim a gain
 
-Compare the same task before and after, under the same conditions. Record the method, the workload and the uncertainty. Token count, latency or cost do not give a carbon measurement. The [measurement protocol](https://github.com/Institut-du-Numerique-Responsable/green-codex/blob/main/green-codex/references/measurement.md) details each step.
+Fixing a finding does not tell you how much you saved. To say so, compare the same task before and after, under the same conditions, and record the method, the workload and the uncertainty. Beware of shortcuts too: a token count, a latency figure or a bill is not a carbon measurement. The [measurement protocol](https://github.com/Institut-du-Numerique-Responsable/green-codex/blob/main/green-codex/references/measurement.md) goes through each step.

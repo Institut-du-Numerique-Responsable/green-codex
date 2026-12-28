@@ -3,21 +3,21 @@ ref: how
 order: 3
 section: users
 nav: "Comment ça marche"
-title: "Comment Green Codex guide Codex vers des services plus sobres"
-description: "Démarche, familles de règles, statuts et limites : ce que fait le skill Green Codex et ce qu'il laisse à votre jugement."
+title: "Comment Green Codex guide OpenAI Codex"
+description: "Ce que fait Codex avec Green Codex : cerner la demande, choisir parmi 388 règles, proposer un changement et le prouver. Avec les limites du skill."
 ---
 
-Green Codex donne à Codex une démarche en cinq étapes : délimiter la demande, choisir les règles utiles, proposer une action, la prouver et préserver la qualité du service.
+Green Codex donne à Codex une méthode et un catalogue de 388 règles. Codex cerne d'abord votre demande, choisit les règles qui la concernent, propose un changement, puis montre comment le vérifier. Il fait tout cela en lisant votre projet : à l'exception d'un petit script de contrôle, c'est le modèle qui juge.
 
 ## La démarche
 
-1. **Délimiter.** Codex cerne la demande : une modification ciblée, une revue ou un audit complet.
-2. **Choisir les règles.** Il lit les sections liées à vos fichiers et à vos technologies, sans charger tout le catalogue.
-3. **Proposer une action.** Chaque règle retenue mène à un changement concret ou confirme le code actuel.
-4. **Prouver.** Chaque règle évaluée reçoit un statut, avec sa preuve et une façon de la vérifier.
-5. **Préserver.** Aucune optimisation ne doit réduire la sécurité, l'exactitude, l'accessibilité ou la vie privée.
+1. **Cerner la demande.** Codex distingue une modification ciblée, une revue et un audit complet. Corriger un bouton ne doit pas déclencher l'examen de tout le service.
+2. **Choisir les règles.** Il lit les sections liées à vos fichiers et à vos technologies. Charger tout le catalogue à chaque tâche coûterait des tokens pour rien.
+3. **Proposer une action.** Chaque règle retenue débouche sur un changement concret, ou confirme que le code actuel convient.
+4. **Apporter la preuve.** Chaque règle évaluée reçoit un statut, accompagné de ce qui le justifie et d'une façon de le contrôler.
+5. **Préserver le reste.** Une optimisation n'est pas acceptable si elle dégrade la sécurité, l'exactitude, l'accessibilité ou la vie privée.
 
-Pour un service entier, Codex commence par les 3U : utile, utilisé, utilisable. Un code rapide pour une fonction inutile reste du gaspillage.
+Quand il s'agit d'un service entier, Codex commence par une question plus large, celle des 3U : ce service est-il utile, utilisé et utilisable ? Du code très rapide au service d'une fonction dont personne ne se sert reste du gaspillage.
 
 ## Le catalogue
 
@@ -33,26 +33,22 @@ Pour un service entier, Codex commence par les 3U : utile, utilisé, utilisable.
 | [IA responsable, RIA31](https://github.com/Institut-du-Numerique-Responsable/green-codex/blob/main/green-codex/references/ria31.md) | `RIA-*` | 41 |
 | Total | | 388 |
 
-Ces identifiants appartiennent au projet. Ils ne reprennent pas la numérotation officielle des référentiels.
+Les identifiants sont propres au projet et ne reprennent pas la numérotation officielle des référentiels. Si vous citez un constat dans un document formel, remontez au critère d'origine.
 
 ## Le contrôle statique
 
-Le script `check_sobriety.py` cherche trois motifs dans vos fichiers, sans appeler de modèle :
+Le skill contient aussi un script, `check_sobriety.py`, qui n'appelle aucun modèle. Il donne donc la même réponse à chaque passage, ce qui le rend pratique en intégration continue. En contrepartie, il ne connaît que trois motifs :
 
-- une projection SQL trop large (`SELECT *`) ;
-- la lecture automatique d'un média ;
+- une requête SQL qui demande toutes les colonnes (`SELECT *`) ;
+- un son ou une vidéo qui démarre automatiquement ;
 - une interrogation périodique en JavaScript.
 
-Codex évalue les autres règles en lisant votre projet et vos preuves.
+Toutes les autres règles passent par le jugement de Codex, à partir de votre projet et des preuves que vous lui fournissez.
 
-## Ce que Green Codex ne fait pas
+## Les limites
 
-- Il ne mesure ni énergie ni carbone.
-- Il ne certifie pas la conformité au RGESN, au RGAA ou au règlement européen sur l'IA.
-- Il ne qualifie aucun langage, framework ou hébergeur de « vert ».
-- Il ne remplace pas les décisions humaines : achat, formation, adoption.
+Green Codex ne mesure ni énergie ni carbone, et il ne certifie pas la conformité au RGESN, au RGAA ou au règlement européen sur l'IA. Vous ne le verrez pas non plus déclarer « vert » un langage, un framework ou un hébergeur : l'effet d'une technologie dépend de l'usage qu'on en fait.
 
-## Aller plus loin
+Certaines décisions restent les vôtres. Codex peut préparer l'analyse d'un achat, mais il ne choisit pas le fournisseur, ne forme pas les équipes et ne peut pas attester qu'elles ont adopté une pratique.
 
-- [Référentiels](referentiels.md)
-- [Architecture et évaluations](architecture-et-evaluations.md), pour les contributeurs
+La page [Référentiels](referentiels.md) détaille les textes sur lesquels s'appuient les règles. Si vous voulez savoir comment le projet vérifie que le skill change vraiment les réponses, lisez [Architecture et évaluations](architecture-et-evaluations.md).

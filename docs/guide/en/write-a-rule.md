@@ -4,57 +4,55 @@ order: 11
 section: contributors
 nav: "Write a rule"
 title: "Write an eco-design rule for Green Codex"
-description: "Choose the source, write the rule, register it, evaluate it and run the tests: add a rule to the Green Codex catalogue."
+description: "Find the source, write an instruction that can be verified, pick the identifier, update the counts and test: the path of a Green Codex rule."
 ---
 
-A Green Codex rule is an identifier and an instruction in English, in `references/rules.md`. It says when to act, what to change and how to prove it.
+A Green Codex rule is an instruction in English, preceded by an identifier, in `green-codex/references/rules.md`. To be of any use, it has to answer three questions for Codex: when to apply it, what to change, and how to show that the change is a good one.
 
 ## 1. Check the need
 
-First look for a similar rule in the [catalogue](https://github.com/Institut-du-Numerique-Responsable/green-codex/blob/main/green-codex/references/rules.md). Extend it rather than creating a second one for the same requirement.
+Look for a similar rule in the [catalogue](https://github.com/Institut-du-Numerique-Responsable/green-codex/blob/main/green-codex/references/rules.md) first. If there is one, extend it: two rules for the same requirement make Codex read the same thing twice, and they end up contradicting each other.
 
-Cite a public source if the rule relies on a framework or a guide. Before reusing a text, read the [reuse rights](https://github.com/Institut-du-Numerique-Responsable/green-codex/blob/main/green-codex/references/reuse-rights.md).
+If your rule relies on a framework or a guide, cite a public source. And before you reuse a text, consult the [reuse rights](https://github.com/Institut-du-Numerique-Responsable/green-codex/blob/main/green-codex/references/reuse-rights.md), because not all sources allow it.
 
 ## 2. Write
 
-Add the rule to the right section of `green-codex/references/rules.md`, in English. Existing example:
+Add the rule to the right section of `green-codex/references/rules.md`. Here is an existing one whose form you can borrow:
 
 ```markdown
 - **LANG-JAVA-005:** batch JDBC writes with a bounded transaction and fetch size; avoid one commit
   or network round trip per row.
 ```
 
-A useful rule states:
+It contains the three things we expect:
 
-| Element | Question |
-| --- | --- |
-| Trigger | In which case must Codex apply it? |
-| Action | What must it change or confirm? |
-| Evidence | Which test, measurement or document shows it? |
+- the trigger, meaning the case in which Codex must apply it, here JDBC writes;
+- the action, or what it must change or confirm;
+- something to verify: a test, a measurement or a document. Here, you can count commits and network round trips.
 
-Do not write a percentage gain. A figure depends on the workload and the environment.
+Do not announce a percentage gain. It would depend on the workload and the environment, and would be wrong for most readers.
 
 ## 3. Choose the identifier
 
-Take the next number in the family, for example `LANG-JAVA-008`. Do not reuse an old number. Write the identifier in bold: the scripts recognise rules by this form.
+Take the number after the last one in the family, for example `LANG-JAVA-008`. Never reuse a retired number, because older reports may still cite it. Write the identifier in bold: that is how the scripts recognise a rule.
 
 ## 4. Update the counts
 
-The number of rules appears in several files:
+The number of rules is written in several places:
 
-- `docs/guide/fr/` and `docs/guide/en/`, "How it works" and "Languages" pages;
-- the four READMEs;
-- `docs/index.html` and `docs/en/index.html`.
+- in this guide, on the "How it works" and "Languages" pages, in French and in English;
+- in the four READMEs;
+- in `docs/index.html` and `docs/en/index.html`.
 
-`python3 scripts/test_guide.py` reports stale counts in the guide. Check the others by hand.
+The command `python3 scripts/test_guide.py` reports stale counts in the guide, but not the others. Check those by hand.
 
 ## 5. Evaluate the effect
 
-Add a scenario to `evals/cases.json` if the rule changes Codex decisions. The [Architecture and evaluations](architecture-and-evaluations.md#the-evaluations) page explains the next steps.
+A well-written rule does not necessarily change what Codex does. If yours is meant to affect its decisions, add a scenario to `evals/cases.json`. The section on [evaluations](architecture-and-evaluations.md#the-evaluations) explains how to compare the answers.
 
 ## 6. Run the tests
 
-Start with these commands, then run [the full list](contributing.md#run-the-tests):
+These three commands catch the most likely mistakes. Once they pass, run [the full list](contributing.md#run-the-tests):
 
 ```bash
 python3 green-codex/scripts/test_reference_catalog.py
@@ -64,4 +62,4 @@ python3 scripts/test_guide.py
 
 ## Add a static check
 
-`check_sobriety.py` is limited to patterns detected with high confidence. A new check needs a faulty case, a correct case and a test in `test_sobriety.py`.
+Would you like `check_sobriety.py` to spot the defect without a model? That is possible if the pattern can be recognised with high confidence. You then need to supply a faulty case, a correct case and a test in `test_sobriety.py`.
