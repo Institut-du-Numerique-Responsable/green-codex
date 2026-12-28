@@ -3,22 +3,19 @@ ref: tokens
 order: 8
 section: users
 nav: "Sobriété des tokens"
-title: "Réduire les tokens consommés par Codex"
-description: "Les 30 règles NR-TOK et les 15 pratiques d'usage de Green Codex pour des sessions Codex plus courtes, sans perte de qualité."
+title: "Consommer moins de tokens avec Codex"
+description: "Où partent les tokens d'une session Codex, les habitudes qui en économisent et les 30 règles NR-TOK que Green Codex fait suivre au modèle."
 ---
 
-Codex traite des tokens à chaque échange : votre demande, les fichiers lus, les sorties de commandes et ses réponses. Green Codex contient 30 règles NR-TOK et 15 pratiques d'usage pour éviter les traitements inutiles.
+À chaque échange, Codex traite votre demande, les fichiers qu'il lit, la sortie des commandes et ses propres réponses. Une session qui s'étire finit par traiter beaucoup de contenu devenu inutile. Green Codex contient 30 règles NR-TOK pour le modèle, et 15 pratiques sur la bonne façon d'utiliser Codex.
 
-## Vos gestes
+## Ce que vous pouvez faire
 
-| Situation | Geste |
-| --- | --- |
-| Vous passez à un sujet sans rapport | Ouvrez une nouvelle tâche |
-| Vous connaissez le fichier concerné | Nommez-le dans la demande |
-| Vous attendez un résultat précis | Donnez les critères d'acceptation et la commande de test |
-| Vous répétez une consigne du projet | Écrivez-la dans `AGENTS.md` |
-| Vous explorez une piste risquée | Créez une branche de la conversation avant |
-| La tâche est simple | Choisissez un modèle et un niveau de raisonnement proportionnés |
+Le plus efficace est souvent d'éviter que Codex cherche. Si vous savez quel fichier est en cause, nommez-le dans la demande. Donnez aussi les critères d'acceptation et la commande de test : Codex saura quand s'arrêter, et vous aurez moins d'allers-retours.
+
+Pensez ensuite à la longueur des conversations. Quand vous passez à un sujet sans rapport, ouvrez une nouvelle tâche, pour que l'ancienne discussion ne soit pas traitée à nouveau. Avant d'explorer une piste risquée, créez une branche de la conversation ; si elle ne mène nulle part, vous revenez au point de départ.
+
+Une consigne que vous répétez d'une session à l'autre a sa place dans `AGENTS.md`. Enfin, une tâche simple n'a pas besoin du modèle le plus puissant ni du niveau de raisonnement le plus élevé.
 
 ## Les règles que Codex suit
 
@@ -30,14 +27,14 @@ Codex traite des tokens à chaque échange : votre demande, les fichiers lus, le
 | Modèles | NR-TOK-023 à 026 | Adapter le modèle à la tâche |
 | Qualité et mesure | NR-TOK-027 à 030 | Préserver la qualité avant l'économie |
 
-Sept règles sont obligatoires quand leur cas se présente : 007, 011, 015, 016, 022, 027 et 030.
+Sept de ces règles sont obligatoires dès que leur cas se présente : 007, 011, 015, 016, 022, 027 et 030. Les autres sont des recommandations, et certaines dépendent de ce que permet votre version de Codex.
 
 ## Ce qu'une économie prouve
 
-Un pourcentage demande une référence comparable : même tâche, même qualité, reprises comprises. Moins de tokens ne donne pas un gain de carbone chiffré. Le modèle, l'infrastructure et l'usage comptent aussi.
+Un pourcentage n'a de sens que si l'on compare la même tâche, à qualité égale, en comptant les reprises. Une réponse courte qu'il faut redemander trois fois n'a rien économisé.
 
-## Lire le détail
+Il ne permet pas non plus d'annoncer un gain de carbone. Le modèle, l'infrastructure et l'usage comptent aussi, et un nombre de tokens ne renseigne sur aucun des trois.
 
-- [Règles NR-TOK](https://github.com/Institut-du-Numerique-Responsable/green-codex/blob/main/green-codex/references/token-sobriety.md)
-- [Guide pour Codex](https://github.com/Institut-du-Numerique-Responsable/green-codex/blob/main/green-codex/references/codex-token-sobriety.md)
-- [Pratiques d'usage](https://github.com/Institut-du-Numerique-Responsable/green-codex/blob/main/green-codex/references/usage-practices.md) (en anglais)
+## Pour approfondir
+
+Les [règles NR-TOK](https://github.com/Institut-du-Numerique-Responsable/green-codex/blob/main/green-codex/references/token-sobriety.md) sont publiées en français, avec un [guide d'application pour Codex](https://github.com/Institut-du-Numerique-Responsable/green-codex/blob/main/green-codex/references/codex-token-sobriety.md). Les [pratiques d'usage](https://github.com/Institut-du-Numerique-Responsable/green-codex/blob/main/green-codex/references/usage-practices.md) existent en anglais.

@@ -3,15 +3,15 @@ ref: recipes
 order: 5
 section: users
 nav: "Recettes"
-title: "Demandes et commandes Green Codex à copier"
-description: "Relire une PR, auditer un service, lancer le contrôle statique, l'ajouter à GitHub Actions ou activer le hook du bilan NR."
+title: "Green Codex : demandes types, contrôle en CI et hook"
+description: "Des demandes à copier pour une revue ou un audit avec Green Codex, le contrôle statique dans GitHub Actions et le hook qui vérifie le bilan NR."
 ---
 
-Ces demandes et commandes Green Codex servent à relire un changement, auditer un service ou contrôler un projet sans appeler de modèle. Copiez celle qui correspond à votre besoin.
+Cette page rassemble les demandes et les commandes Green Codex dont on se sert le plus souvent. Les premières s'adressent à Codex, pour une revue ou un audit. Les autres lancent des scripts sur votre machine ou dans votre intégration continue, sans appeler de modèle d'IA.
 
 ## Demandes à Codex
 
-Commencez chaque demande par `$green-codex`.
+Commencez par `$green-codex`, puis écrivez votre demande comme vous le feriez d'habitude. Ces formulations fonctionnent telles quelles :
 
 | Votre but | Votre demande |
 | --- | --- |
@@ -21,17 +21,17 @@ Commencez chaque demande par `$green-codex`.
 | Évaluer un agent d'IA | Examine cet agent de support IA au regard de la charte IA responsable. |
 | Comparer deux options | Compare ces deux formats d'image pour nos pages. |
 
-Donnez le besoin, les contraintes et la commande de test. Codex cherchera moins longtemps.
+Vous obtiendrez de meilleures réponses en ajoutant le besoin, les contraintes et la commande de test. Codex n'aura pas à les deviner, ni à parcourir le projet pour les retrouver.
 
 ## Contrôler un projet sans modèle
 
-Il vous faut Python 3.10 ou plus récent. Depuis la racine du projet :
+Le script de contrôle demande Python 3.10 ou plus récent. Lancez-le depuis la racine du projet :
 
 ```bash
 python3 ~/.agents/skills/green-codex/scripts/check_sobriety.py --path .
 ```
 
-Ajoutez `--format json` pour traiter la sortie avec un programme.
+Il affiche ses constats en clair. Si un autre programme doit les lire, ajoutez `--format json`. Le code de sortie résume le résultat :
 
 | Code de sortie | Sens |
 | --- | --- |
@@ -39,11 +39,11 @@ Ajoutez `--format json` pour traiter la sortie avec un programme.
 | `1` | Au moins un `FAIL` |
 | `2` | Contrôle incomplet, par exemple un chemin absent |
 
-Le script contrôle trois motifs. Un résultat vide ne prouve pas une conformité.
+Gardez en tête que ce script cherche trois motifs seulement, décrits dans [Comment ça marche](comment-ca-marche.md#le-contrôle-statique). S'il ne trouve rien, cela ne prouve aucune conformité.
 
 ## Ajouter le contrôle à GitHub Actions
 
-Ce workflow échoue quand le script trouve un `FAIL`. Il n'appelle aucun modèle et ne demande aucune clé.
+Ce workflow relance le même script sur chaque pull request et échoue dès qu'il trouve un `FAIL`. Comme aucun modèle n'intervient, vous n'avez pas de clé d'API à fournir.
 
 ```yaml
 name: Contrôle de sobriété
@@ -62,19 +62,19 @@ jobs:
         run: python3 "$RUNNER_TEMP/green-codex/green-codex/scripts/check_sobriety.py" --path .
 ```
 
-`--branch v1.1.0` fixe la version : le résultat ne change pas sans votre accord.
+L'option `--branch v1.1.0` fixe la version utilisée. Sans elle, une nouvelle règle pourrait faire échouer vos pull requests du jour au lendemain ; ainsi, vous décidez du moment où vous changez de version.
 
 ## Activer le hook du bilan
 
-Ce hook optionnel vérifie que le bilan NR contient ses champs. Il demande au plus une correction et ne juge pas la véracité des preuves.
+Codex peut oublier un champ du [bilan NR](lire-un-constat.md#le-bilan-nr). Ce hook optionnel le vérifie et demande au plus une correction. Il contrôle la présence des champs et ne juge pas si les preuves sont vraies.
 
 ```bash
 python3 ~/.agents/skills/green-codex/scripts/install_nr_hook.py
 python3 ~/.agents/skills/green-codex/scripts/install_nr_hook.py --apply
 ```
 
-La première commande affiche la configuration. La seconde l'écrit dans `~/.codex/hooks.json`, après une sauvegarde du fichier existant. Ouvrez ensuite `/hooks` dans Codex pour examiner et approuver les deux entrées. Sans votre accord, Codex ne les exécute pas.
+La première commande vous montre la configuration sans rien modifier. La seconde l'écrit dans `~/.codex/hooks.json`, après avoir sauvegardé le fichier existant. Il reste une étape : ouvrez `/hooks` dans Codex, examinez les deux entrées et approuvez-les. Codex ne les exécute pas sans votre accord.
 
 ## Produire un bilan vérifiable
 
-Pour une automatisation, le script `nr_summary.py` valide un enregistrement de tâche et relance le contrôle statique. Le [guide du bilan](https://github.com/Institut-du-Numerique-Responsable/green-codex/blob/main/green-codex/references/closing-summary.md) (en anglais) donne le format JSON, la commande et ses limites.
+Si vous automatisez des tâches, le script `nr_summary.py` valide un enregistrement de ce qui a été fait et relance le contrôle statique. Vous gardez ainsi une trace que l'on peut vérifier plus tard. Le format JSON, la commande et ses limites sont décrits dans le [guide du bilan](https://github.com/Institut-du-Numerique-Responsable/green-codex/blob/main/green-codex/references/closing-summary.md) (en anglais).
