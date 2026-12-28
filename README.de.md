@@ -86,6 +86,9 @@ neu. Der Pfad des optionalen Hooks bleibt gleich. Die
 [Website](https://institut-du-numerique-responsable.github.io/green-codex/en/#maintain)
 (auf Englisch) behandelt außerdem den Hook, die statische Prüfung und die Deinstallation.
 
+Der Leitfaden für Anwender und Mitwirkende liegt auf [Englisch](docs/guide/en/index.md) und
+[Französisch](docs/guide/fr/index.md) vor.
+
 ## Beispielanfragen
 
 | Sie fragen | Green Codex tut Folgendes |

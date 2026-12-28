@@ -84,6 +84,9 @@ Reportez vos modifications locales depuis la sauvegarde, puis redémarrez Codex.
 hook optionnel reste le même. Le [site web](https://institut-du-numerique-responsable.github.io/green-codex/#maintain)
 décrit aussi le hook, le contrôle statique et le retrait.
 
+Le guide des utilisateurs et des contributeurs existe en [français](docs/guide/fr/index.md)
+et en [anglais](docs/guide/en/index.md).
+
 ## Exemples de demandes
 
 | Votre demande | Ce que fait Green Codex |

@@ -35,6 +35,7 @@ python3 green-codex/scripts/test_nr_hook.py
 python3 green-codex/scripts/test_reference_catalog.py
 python3 green-codex/scripts/test_evals.py
 python3 green-codex/scripts/test_eval_review.py
+python3 scripts/test_guide.py
 python3 green-codex/scripts/check_sobriety.py --path .
 bash scripts/test-release-version.sh
 git diff --check
@@ -49,6 +50,7 @@ git diff --check
 | `test_reference_catalog.py` | Rule registration, unique definitions and source-question coverage |
 | `test_evals.py` | Scenario structure and valid rule references, without calling a model |
 | `test_eval_review.py` | Binding a semantic review to the saved response, scenario and run |
+| `test_guide.py` | Guide translations, internal links, rule counts and sitemap entries |
 
 For workflow or site changes, also run `python3 scripts/check-metadata.py` with PyYAML
 available. CI installs `cffconvert==2.0.0` and validates `CITATION.cff`; separate workflows
@@ -106,6 +108,8 @@ before merging. Do not include secrets, generated caches, personal data, or unre
 
 `README.md` is the source of `README.fr.md`, `README.de.md` and `README.es.md`. The French and
 English website pages (`docs/index.html`, `docs/en/index.html`) are translations of each other.
+The guide pages in `docs/guide/fr/` and `docs/guide/en/` are also translations of each other;
+`scripts/test_guide.py` compares their structure, links and rule counts.
 Carry every change over to each language. `scripts/check-metadata.py` fails if a translated
 README differs from the English one in sections, local links or commands. The example image is
 written in the four languages by `scripts/render-readme-examples.py`; edit that script, then

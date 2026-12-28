@@ -24,6 +24,176 @@
     <priority>1.0</priority>
   </url>
 
+  <!-- Guide -->
+  <url>
+    <loc>https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/"/>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/demarrer.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/demarrer.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/en/getting-started.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/demarrer.html"/>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/comment-ca-marche.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/comment-ca-marche.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/en/how-it-works.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/comment-ca-marche.html"/>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/lire-un-constat.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/lire-un-constat.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/en/read-a-finding.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/lire-un-constat.html"/>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/recettes.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/recettes.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/en/recipes.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/recettes.html"/>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/langages.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/langages.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/en/languages.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/langages.html"/>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/referentiels.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/referentiels.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/en/frameworks.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/referentiels.html"/>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/sobriete-des-tokens.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/sobriete-des-tokens.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/en/token-sobriety.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/sobriete-des-tokens.html"/>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/questions-frequentes.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/questions-frequentes.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/en/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/questions-frequentes.html"/>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/contribuer.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/contribuer.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/en/contributing.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/contribuer.html"/>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/ecrire-une-regle.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/ecrire-une-regle.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/en/write-a-rule.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/ecrire-une-regle.html"/>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/architecture-et-evaluations.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/architecture-et-evaluations.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/en/architecture-and-evaluations.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/architecture-et-evaluations.html"/>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://institut-du-numerique-responsable.github.io/green-codex/guide/en/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/"/>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://institut-du-numerique-responsable.github.io/green-codex/guide/en/getting-started.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/demarrer.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/en/getting-started.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/demarrer.html"/>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://institut-du-numerique-responsable.github.io/green-codex/guide/en/how-it-works.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/comment-ca-marche.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/en/how-it-works.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/comment-ca-marche.html"/>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://institut-du-numerique-responsable.github.io/green-codex/guide/en/read-a-finding.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/lire-un-constat.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/en/read-a-finding.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/lire-un-constat.html"/>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://institut-du-numerique-responsable.github.io/green-codex/guide/en/recipes.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/recettes.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/en/recipes.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/recettes.html"/>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://institut-du-numerique-responsable.github.io/green-codex/guide/en/languages.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/langages.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/en/languages.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/langages.html"/>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://institut-du-numerique-responsable.github.io/green-codex/guide/en/frameworks.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/referentiels.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/en/frameworks.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/referentiels.html"/>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://institut-du-numerique-responsable.github.io/green-codex/guide/en/token-sobriety.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/sobriete-des-tokens.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/en/token-sobriety.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/sobriete-des-tokens.html"/>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://institut-du-numerique-responsable.github.io/green-codex/guide/en/faq.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/questions-frequentes.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/en/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/questions-frequentes.html"/>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://institut-du-numerique-responsable.github.io/green-codex/guide/en/contributing.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/contribuer.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/en/contributing.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/contribuer.html"/>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://institut-du-numerique-responsable.github.io/green-codex/guide/en/write-a-rule.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/ecrire-une-regle.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/en/write-a-rule.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/ecrire-une-regle.html"/>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://institut-du-numerique-responsable.github.io/green-codex/guide/en/architecture-and-evaluations.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/architecture-et-evaluations.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/en/architecture-and-evaluations.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://institut-du-numerique-responsable.github.io/green-codex/guide/fr/architecture-et-evaluations.html"/>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+
   <!-- Repository -->
   <url>
     <loc>https://github.com/Institut-du-Numerique-Responsable/green-codex</loc>

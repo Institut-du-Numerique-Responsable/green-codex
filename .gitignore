@@ -6,3 +6,6 @@ __pycache__/
 # Local Codex workspace files
 .codex/
 .Codex/
+
+# Written by scripts/build_guide.py at deployment
+docs/guide/**/*.html
