@@ -3,6 +3,8 @@
 Thank you for helping improve Green Codex. Contributions should make the guidance clearer,
 more evidence-based, and easier to apply across projects.
 
+> **Two-factor authentication (2FA) required.** The INR requires it from all members and collaborators of its repositories, and recommends it to everyone who contributes. Turn it on for your GitHub account: [instructions](https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication).
+
 ## Maintainers
 
 The project is actively maintained by the **Green Codex Core Team** at the Institut du Numérique Responsable (INR):
