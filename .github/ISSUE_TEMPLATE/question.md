@@ -27,5 +27,8 @@ What is your question about Green Codex?
 - [ ] Search existing issues: https://github.com/Institut-du-Numerique-Responsable/green-codex/issues
 - [ ] Search the project documentation before opening a new issue
 
+## Use of AI
+<!-- Tool and model with its version. If you used no AI, write "none". -->
+
 ---
 *For technical support, please check the documentation first.*

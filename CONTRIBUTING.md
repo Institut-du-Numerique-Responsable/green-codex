@@ -119,6 +119,16 @@ Labels in use: `bug`, `enhancement`, `question`, `documentation`, `rules`, `skil
 `translation`, `security`, `dependencies` and `github-actions`. An issue or pull request with
 `pinned` is never marked stale, nor is a pull request with `work-in-progress` or `do-not-merge`.
 
+## Use of AI
+
+Did you use an AI tool to prepare an issue, a pull request or an analysis (audit, report, scan result)? State in the description:
+
+- the tool and the model, with its version, for example "Claude Code, Claude Opus 5.6" or "Ollama, qwen3-coder 30B";
+- its role: research, writing, code, translation or analysis;
+- what you reviewed or tested yourself.
+
+If you used no AI, write "none". You remain responsible for the content you submit. Name the tool in the description, and do not list it as an author or co-author of the commits.
+
 ## Licensing
 
 By contributing, you agree that your contributions are distributed under the project licences:

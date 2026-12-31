@@ -53,5 +53,8 @@ How do you suggest implementing this feature?
 - **Performance vs. Sustainability**: 
 - **Complexity vs. Benefit**: 
 
+## Use of AI
+<!-- Tool and model with its version. If you used no AI, write "none". -->
+
 ---
 *Please note: All feature requests must be evidence-based and cite official sources.*
