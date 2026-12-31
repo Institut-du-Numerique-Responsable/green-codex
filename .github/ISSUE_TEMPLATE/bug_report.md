@@ -43,5 +43,8 @@ What actually happened.
 - [ ] Medium (minor impact)
 - [ ] Low (cosmetic or trivial)
 
+## Use of AI
+<!-- Tool and model with its version. If you used no AI, write "none". -->
+
 ---
 *Before submitting, please check if a similar issue already exists.*
